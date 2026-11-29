@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlammetje · Haardvuur × Krijtpapier</title>
+<meta name="description" content="Vlammetje: een handgetekend vlammetje dat zichzelf een knuffel geeft, ten voordele van De Warmste Week 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,900;1,9..144,400&family=Gaegu:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/vlammetje.css">
+<style>
+  :root {
+    --haard: #22140d; --haard-2: #34200f;
+    --papier: #fffaf0; --papier-2: #fbefd6; --inkt: #3a2416; --zacht: #6e5340; --zacht-donker: #d9c3a5;
+    --krijtgeel: #f6d33c; --oranje: #ee8a2a; --vlamrood: #c8401f; --creme: #fbefdc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0; color: var(--inkt); overflow-x: clip;
+    font: 400 1.0625rem/1.65 Nunito, system-ui, sans-serif;
+    background-color: var(--papier);
+    background-image:
+      radial-gradient(rgb(120 80 40 / .06) 1px, transparent 1px),
+      radial-gradient(rgb(120 80 40 / .04) 1px, transparent 1px);
+    background-size: 7px 7px, 11px 11px;
+    background-position: 0 0, 3px 5px;
+  }
+  h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 900; line-height: 1.05; letter-spacing: -.01em; margin: 0 0 .45em; }
+  h3, .hand { font-family: Gaegu, "Comic Sans MS", cursive; font-weight: 700; line-height: 1; margin: 0 0 .35em; }
+  a { color: var(--vlamrood); }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+  /* Handgetekende knoppen (uit Krijtpapier), warm ingekleurd (uit Haardvuur) */
+  .knop {
+    display: inline-block; padding: .6em 1.3em .7em; font: 800 1rem Nunito, sans-serif; color: var(--inkt);
+    background: var(--krijtgeel); text-decoration: none; border: 2.5px solid var(--inkt); cursor: pointer;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 3px 4px 0 var(--inkt); transition: transform .15s, box-shadow .15s;
+  }
+  .knop:hover { transform: translate(-1px, -2px) rotate(-1deg); box-shadow: 5px 6px 0 var(--inkt); }
+  .knop:active { transform: translate(2px, 3px); box-shadow: 1px 1px 0 var(--inkt); }
+  .knop.wit { background: var(--papier); }
+  .donker .knop { border-color: var(--krijtgeel); box-shadow: 3px 4px 0 var(--oranje); }
+  .donker .knop:hover { box-shadow: 5px 6px 0 var(--oranje); }
+  .donker .knop.lijn { background: transparent; color: var(--creme); border-color: var(--creme); box-shadow: 3px 4px 0 rgb(251 239 220 / .35); }
+
+  /* ===== Donker deel: de avond, het haardvuur ===== */
+  .donker { background: var(--haard); color: var(--creme); position: relative; }
+  .donker::before { /* zachte warme lichtvlek */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(60% 70% at 72% 55%, rgb(238 138 42 / .16), transparent 70%);
+  }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; position: relative; }
+  .merk { font-family: Gaegu, cursive; font-weight: 700; font-size: 2rem; color: var(--creme); text-decoration: none; }
+  .merk span { color: var(--krijtgeel); }
+
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: center; padding: 30px 0 40px; position: relative; }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); color: var(--creme); }
+  .hero h1 em { font-weight: 400; font-style: italic; color: var(--krijtgeel); position: relative; white-space: nowrap; }
+  .hero h1 em svg { position: absolute; left: -2%; width: 104%; bottom: -.18em; height: .35em; overflow: visible; }
+  .hero p { color: var(--zacht-donker); max-width: 34ch; font-size: 1.15rem; }
+  .acties { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+
+  .huis-podium { position: relative; justify-self: center; width: min(420px, 86vw); }
+  .huis-lijn { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .huis-lijn path { fill: none; stroke: var(--creme); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+  .huis-binnen { position: relative; aspect-ratio: 42 / 50; display: grid; place-items: end center; padding-bottom: 7%; }
+  .huis-binnen .vlammetje { --vl-hoogte: min(380px, 86vw * .9); color: var(--krijtgeel); }
+  .krabbel { position: absolute; font-family: Gaegu, cursive; font-size: 1.45rem; line-height: 1.05; color: var(--krijtgeel); white-space: nowrap; pointer-events: none; }
+  .krabbel svg { display: block; }
+  .krabbel.k1 { right: 92%; bottom: 20%; transform: rotate(-7deg); text-align: right; }
+  .krabbel.k2 { left: 86%; top: 12%; transform: rotate(6deg); color: var(--zacht-donker); font-size: 1.25rem; }
+
+  /* gescheurde papierrand van donker naar licht */
+  .scheur { display: block; width: 100%; height: 46px; margin-top: -1px; }
+  .scheur path { fill: var(--haard); }
+
+  /* ===== Licht deel: het papier, de notities ===== */
+  section { padding: 76px 0; }
+  h2 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+  .kicker { font-family: Gaegu, cursive; font-weight: 700; font-size: 1.45rem; color: var(--vlamrood); display: inline-block; transform: rotate(-2deg); margin-bottom: .3em; }
+  .onderlijn { position: relative; display: inline-block; z-index: 0; }
+  .onderlijn::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .02em; height: .26em; background: var(--krijtgeel); border-radius: 40% 60% 50% 50%; z-index: -1; transform: rotate(-1deg); }
+
+  .notities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+  .notitie { padding: 26px 24px 22px; box-shadow: 0 10px 24px -14px rgb(58 36 22 / .45); position: relative; }
+  .notitie:nth-child(1) { transform: rotate(-1.6deg); background: #fff3b8; }
+  .notitie:nth-child(2) { transform: rotate(1.2deg); background: #ffe0c2; }
+  .notitie:nth-child(3) { transform: rotate(-.6deg); background: #ffd5c9; }
+  .notitie::before { content: ""; position: absolute; top: -12px; left: 50%; width: 80px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgb(255 255 255 / .65); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+  .notitie h3 { font-size: 1.9rem; }
+  .notitie p { margin: 0; }
+
+  .dww { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; }
+  .dww h2 em { font-weight: 400; color: var(--vlamrood); }
+  .stickers { display: grid; gap: 18px; justify-items: center; }
+  .sticker { background: var(--papier); border: 2.5px solid var(--inkt); border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px; padding: 14px 22px; box-shadow: 4px 5px 0 var(--inkt); text-align: center; min-width: 230px; }
+  .sticker:nth-child(1) { transform: rotate(-3deg); }
+  .sticker:nth-child(2) { transform: rotate(2deg); background: #fff3b8; }
+  .sticker:nth-child(3) { transform: rotate(-1deg); }
+  .sticker b { display: block; font-family: Fraunces, serif; font-size: 2.1rem; color: var(--vlamrood); line-height: 1.05; }
+
+  /* ===== Totebag: terug bij het haardvuur ===== */
+  .tote-kader { background: var(--haard); color: var(--creme); border: 2.5px solid var(--inkt); border-radius: 34px 10px 38px 12px / 12px 34px 10px 38px; box-shadow: 7px 9px 0 var(--oranje); padding: clamp(24px, 5vw, 60px); display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; position: relative; overflow: hidden; }
+  .tote-kader::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 25% 55%, rgb(238 138 42 / .25), transparent 70%); pointer-events: none; }
+  .tote-kader h2 { color: var(--creme); }
+  .tote-kader p { color: var(--zacht-donker); }
+  .tote-kader .kicker { color: var(--krijtgeel); }
+  .tote {
+    position: relative; width: min(290px, 66vw); aspect-ratio: 5 / 6; margin: 64px auto 0;
+    background: #efe4cc; border: 2.5px solid var(--inkt); border-radius: 4px 4px 12px 12px;
+    display: grid; place-items: center; transform: rotate(-3deg);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7);
+    background-image: repeating-linear-gradient(45deg, rgb(0 0 0 / .025) 0 2px, transparent 2px 5px);
+  }
+  .tote::before { content: ""; position: absolute; left: 22%; right: 22%; top: -58px; height: 78px; border: 10px solid #e2d4b8; border-bottom: 0; border-radius: 80px 80px 0 0; }
+  .tote img { position: absolute; top: 10%; height: 80%; width: auto; left: 50%; translate: -50% 0; }
+  .prijs { font-family: Fraunces, serif; font-weight: 900; font-size: 2.8rem; color: var(--krijtgeel); line-height: 1; }
+  .badge { font-family: Gaegu, cursive; font-size: 1.15rem; color: var(--zacht-donker); vertical-align: middle; }
+
+  form { display: grid; gap: 12px; margin-top: 18px; position: relative; }
+  label { display: grid; gap: 4px; font-weight: 800; font-size: .95rem; color: var(--creme); }
+  input, select, textarea {
+    font: inherit; padding: .65em .85em; background: var(--haard-2); color: var(--creme);
+    border: 2px solid rgb(251 239 220 / .55); border-radius: 12px 4px 12px 4px;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--krijtgeel); outline-offset: 2px; }
+  .rij { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .totaal { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .klein { font-size: .85rem; margin: 0; }
+  [data-bevestiging] { background: var(--haard-2); border: 2px solid rgb(251 239 220 / .4); border-radius: 18px; padding: 24px; position: relative; }
+  [data-bevestiging] h3 { color: var(--krijtgeel); font-size: 1.9rem; }
+  [data-bevestiging] dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+  [data-bevestiging] dd { margin: 0; font-weight: 800; }
+
+  footer { text-align: center; padding: 30px 0 70px; color: var(--zacht); }
+  footer .hand { font-size: 1.7rem; color: var(--inkt); }
+
+  @media (max-width: 860px) {
+    .hero, .dww, .tote-kader { grid-template-columns: 1fr; }
+    .hero { text-align: center; padding-top: 6px; }
+    .hero p { margin-inline: auto; }
+    .acties { justify-content: center; }
+    .huis-podium { order: -1; width: min(300px, 78vw); }
+    .krabbel.k2 { display: none; }
+    .huis-podium { margin-bottom: 30px; }
+    .krabbel.k1 { right: auto; left: 50%; bottom: -34px; transform: translateX(-50%) rotate(-3deg); font-size: 1.3rem; }
+    .krabbel.k1 svg { display: none; }
+    .notities { grid-template-columns: 1fr; }
+    .rij { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="donker">
+  <div class="wrap">
+    <nav>
+      <a class="merk" href="#">Vlam<span>metje</span></a>
+      <a class="knop lijn" href="#totebag">Totebag</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Een klein vuurtje voor <em>een warme thuis<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C40 4, 90 16, 130 8 S185 6, 197 11" fill="none" stroke="#ee8a2a" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+        <p>Soms heb je gewoon een knuffel nodig. Vlammetje geeft er zichzelf een. Draag hem mee op een totebag en steun De Warmste Week.</p>
+        <div class="acties">
+          <a class="knop" href="#totebag">Ik wil een totebag</a>
+          <a class="knop lijn" href="#waarom">Waarvoor is het?</a>
+        </div>
+      </div>
+
+      <div class="huis-podium">
+        <!-- handgetekend huisje: lijnen bewust een beetje scheef -->
+        <svg class="huis-lijn" viewBox="0 0 420 500" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M14 168 L208 14 L408 170"/>
+          <path d="M40 150 C38 260, 42 380, 40 488 C150 492, 280 486, 384 490 C380 380, 386 260, 382 150"/>
+          <path d="M300 92 L302 40 L338 41 L337 120"/>
+          <path d="M22 492 L400 488" style="opacity:.5"/>
+        </svg>
+        <div class="huis-binnen">
+          <button class="vlammetje" data-vlammetje data-src="../../assets/img/vlammetje-800.webp" data-srcset="../../assets/img/vlammetje-800.webp 334w, ../../assets/img/vlammetje-1600.webp 668w"></button>
+        </div>
+        <span class="krabbel k1">tik eens op mij! ♥<svg width="80" height="28" viewBox="0 0 80 28" aria-hidden="true"><path d="M4 6 C26 4, 52 8, 74 22 M74 22 l-12 -1 M74 22 l-3 -11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="krabbel k2">getekend met<br>kleurpotlood ✏️</span>
+      </div>
+    </header>
+  </div>
+</div>
+<svg class="scheur" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V18 L1160 30 L1120 20 L1075 36 L1030 22 L990 32 L940 18 L895 34 L850 24 L800 38 L760 22 L710 30 L668 16 L620 34 L578 24 L530 40 L488 22 L440 30 L398 18 L350 36 L305 22 L262 32 L215 18 L170 34 L125 22 L80 36 L40 20 L0 30 Z"/></svg>
+
+<section id="over">
+  <div class="wrap">
+    <span class="kicker">even voorstellen…</span>
+    <h2><span class="onderlijn">Wie is Vlammetje?</span></h2>
+    <div class="notities">
+      <div class="notitie"><h3>Een tekening</h3><p>Geboren op een vel papier, met gele, oranje en rode kleurpotloden. Elke streep is echt.</p></div>
+      <div class="notitie"><h3>Een knuffelaar</h3><p>Vlammetje slaat zijn armen om zichzelf. Warmte mag je ook aan jezelf geven, en dan doorgeven.</p></div>
+      <div class="notitie"><h3>Een goed doel</h3><p>Alles wat de totebags opbrengen, gaat naar De Warmste Week.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="waarom">
+  <div class="wrap dww">
+    <div>
+      <span class="kicker">ten voordele van De Warmste Week 2026</span>
+      <h2>Een warme thuis is meer dan <em>vier muren</em></h2>
+      <p>Niet iedereen heeft een veilige, stabiele plek om thuis te komen. Dit jaar zet De Warmste Week projecten in de kijker die mensen een warme thuis geven: een plek die zorgt, maar waar je ook zelf mag kiezen.</p>
+      <p>Het geld gaat naar het DWW Fonds van de Koning Boudewijnstichting, dat de projecten in 2027 steunt. Meer info op <a href="https://www.vrt.be/nl/een-warme-thuis-voor-iedereen" rel="noopener">vrt.be</a>.</p>
+    </div>
+    <div class="stickers">
+      <div class="sticker"><b>216</b>projecten rond een warme thuis</div>
+      <div class="sticker"><b>18–24 dec</b>De Warmste Week in Mechelen</div>
+      <div class="sticker"><b>100%</b>van onze opbrengst naar het fonds</div>
+    </div>
+  </div>
+</section>
+
+<section id="totebag">
+  <div class="wrap">
+    <div class="tote-kader">
+      <div class="tote" aria-hidden="true"><img src="../../assets/img/vlammetje-800.webp" alt=""></div>
+      <div>
+        <span class="kicker">draag wat warmte mee</span>
+        <h2>De Vlammetje-totebag</h2>
+        <p>Stevige katoenen draagtas met de originele tekening. Voor je boterhammen, boeken of kerstinkopen.</p>
+        <p><span class="prijs">€ 15</span> <span class="badge">(voorbeeldprijs)</span></p>
+        <form data-bestel>
+          <div class="rij">
+            <label>Naam <input name="naam" required autocomplete="name"></label>
+            <label>E-mail <input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="rij">
+            <label>Aantal <input name="aantal" type="number" min="1" max="10" value="1" required></label>
+            <label>Ophalen of leveren
+              <select name="levering"><option>Ophalen</option><option>Leveren in de buurt</option></select>
+            </label>
+          </div>
+          <div class="totaal"><span>Totaal: <strong data-totaal></strong></span><button class="knop" type="submit">Bestellen ♥</button></div>
+          <p class="klein">Je naam en e-mail gebruiken we enkel voor je bestelling en we wissen ze na de actie. Geen cookies, geen tracking.</p>
+        </form>
+        <div data-bevestiging hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="hand">warmte geef je door ♥</p>
+    <p>Vlammetje · een vrijwillige actie ten voordele van De Warmste Week 2026</p>
+  </div>
+</footer>
+
+<script src="../../assets/vlammetje.js" defer></script>
+<script src="../../assets/concept-bestel.js" defer></script>
+</body>
+</html>
