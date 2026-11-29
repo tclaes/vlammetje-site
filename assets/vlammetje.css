@@ -151,7 +151,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vl-gloed, .vl-figuur, .vl-toppen,
-  .vlammetje.knuffel .vl-figuur, .vlammetje.knuffel .vl-gloed { animation: none; }
+  .vlammetje.knuffel .vl-figuur, .vlammetje.knuffel .vl-gloed,
+  .vlammetje.knipper .vl-ooglid { animation: none; }
   .vl-toppen { filter: none; }
   .vl-vonken { display: none; }
 }

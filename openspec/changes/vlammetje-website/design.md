@@ -50,12 +50,22 @@ Officiële DWW-kleuren worden niet nagebootst.
 3. **Tegen de kou** – een koude blauwe decembernacht met sneeuw; hoe verder je scrollt, hoe warmer de pagina kleurt dankzij Vlammetje.
 Alle drie delen dezelfde animatie, inhoud en bestelflow; enkel de vormgeving verschilt. Na de keuze wordt het concept uitgewerkt.
 
+**Keuze (Tom, 29 november 2026): een mix van 1 en 2** (`concepts/mix/`). Donkere haardvuur-hero met een getekend huisje dat meespeelt, daarna licht papier met post-its, een brief met stickers en de totebag weer bij het vuur. Na feedback: maximaal twee lettertypes (Fraunces en Gaegu).
+
 ### 5. Bestellingen via formulierdienst
-Formulier post naar een gratis formulierdienst (bv. Formspree of Web3Forms) die mails naar Tom stuurt; fallback `mailto:`. Bevestiging en betaalinstructies worden client-side getoond op basis van de config.
-_Alternatieven:_ Google Form ingebed (minder mooi, wel gratis export naar Sheets — goed alternatief als Tom een spreadsheet wil), Netlify Forms (vereist Netlify-hosting).
+Formulier post naar een formulierdienst (bv. Formspree of Web3Forms) die mails naar de organisator stuurt. Zonder `formEndpoint` maar met `contactEmail` toont de site een e-mailstap met de boodschap dat de bestelling pas verstuurd is na het verzenden van die mail. Bevestiging en betaalinstructies worden client-side getoond op basis van de config.
+Status `open` werkt enkel met een geldige prijs, geldig IBAN, begunstigde en een ontvangstkanaal; anders blijft de site op `binnenkort`, zodat er nooit een voorbeeldrekening getoond wordt.
+_Alternatieven:_ Google Form ingebed (minder mooi, wel gratis export naar Sheets), Netlify Forms (vereist Netlify-hosting).
 
 ### 6. Configuratie in één bestand
-`config.js` met `verkoopStatus`, `prijs`, `iban`, `begunstigde`, `payconiqUrl`, `dwwActieUrl`, `formEndpoint`. Een ingevulde `dwwActieUrl` zet het officiële label aan.
+`config.js` met `verkoopStatus`, `prijs`, `materiaal`, `formaat`, `leverOpties`, `iban`, `begunstigde`, `betaalApp`, `betaalQr`, `betaalLink`, `formEndpoint`, `formDienst`, `formExtraVelden`, `contactEmail`, `makers`, `dwwActieUrl`, `dwwLogo`.
+De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgefaseerd (opvolgers: Bancontact en Wero); ze vervullen de "Payconiq-QR indien beschikbaar" uit de spec.
+
+### 7. Vormgeving en prestaties in de definitieve site
+- Rode tekst gebruikt `#A93213` (donkerder dan het vlamrood) voor contrast op alle papierkleuren.
+- Animaties en SVG-filters pauzeren buiten beeld; bij weinig geheugen of databesparing staan de filters uit.
+- De conceptpagina's blijven bestaan onder `concepts/` met `noindex`.
+- Lettertypes komen van Google Fonts; de privacytekst vermeldt dat. Zelf hosten kan later.
 
 ## Risks / Trade-offs
 
@@ -70,7 +80,8 @@ Nieuw project: push naar `main`, GitHub Pages publiceert vanaf `main`. Terugdraa
 
 ## Open Questions
 
-- Prijs per totebag en materiaal/kleur van de tas (beïnvloedt enkel inhoud/config).
-- IBAN/begunstigde en eventuele Payconiq-link.
+- Prijs per totebag en materiaal/formaat van de tas (beïnvloedt enkel inhoud/config).
+- IBAN/begunstigde, formulierdienst en eventuele betaal-QR.
+- Klopt "100 % van de opbrengst" (omzet of winst na drukkosten)? Nakijken bij de actievoorwaarden.
 - Eigen domeinnaam of `tclaes.github.io/vlammetje-site`.
 - Foto of mockup van de echte totebag zodra die gedrukt is.

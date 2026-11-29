@@ -1,7 +1,90 @@
 # Vlammetje 🔥
 
 Website voor de Vlammetje-actie ten voordele van De Warmste Week 2026 (thema: *een warme thuis*).
-Vlammetje is een handgetekend vlammetje dat zichzelf een knuffel geeft; later worden er totebags met het design verkocht.
+Vlammetje is een handgetekend vlammetje dat zichzelf een knuffel geeft; de totebags dragen die tekening.
 
-- Specificatie: [`openspec/changes/vlammetje-website`](openspec/changes/vlammetje-website)
-- Concepten: [`concepts/`](concepts/)
+Gewone HTML, CSS en JavaScript, zonder build-stap. Gehost op GitHub Pages: <https://tclaes.github.io/vlammetje-site/>
+
+## Instellingen aanpassen: `config.js`
+
+Alles wat verandert, staat in [`config.js`](config.js). **Dat bestand is openbaar**, zet er niets geheims in.
+
+| Instelling | Wat |
+|---|---|
+| `verkoopStatus` | `'binnenkort'`, `'open'` of `'gesloten'` |
+| `prijs` | euro per totebag, met een punt: `12.5` |
+| `materiaal`, `formaat` | tekst bij de totebag (leeg = "volgt") |
+| `leverOpties` | keuzes in het formulier |
+| `iban`, `begunstigde` | rekening waarop kopers betalen |
+| `betaalApp`, `betaalQr`, `betaalLink` | optioneel: QR-afbeelding of betaallink op het bevestigingsscherm |
+| `formEndpoint`, `formDienst`, `formExtraVelden` | formulierdienst die de bestellingen naar jou mailt |
+| `contactEmail` | openbaar contactadres; zonder `formEndpoint` bestellen mensen via e-mail |
+| `makers` | "Een actie van …" onderaan |
+| `dwwActieUrl`, `dwwLogo` | **pas na registratie** bij De Warmste Week |
+
+Teksten pas je aan in [`index.html`](index.html).
+
+## De verkoop openzetten
+
+1. Maak een account bij een formulierdienst (bv. Formspree of Web3Forms) en kopieer het https-adres.
+   Web3Forms vraagt ook `formExtraVelden: { access_key: '…' }`.
+2. Vul `prijs`, `iban`, `begunstigde`, `formEndpoint` en `formDienst` in.
+3. Zet `verkoopStatus: 'open'`.
+4. Test lokaal, publiceer, en **doe zelf een testbestelling**: komt de mail aan en klopt het bevestigingsscherm?
+
+Ontbreekt er iets of is het IBAN ongeldig, dan blijft de site bewust op "binnenkort".
+De browserconsole zegt wat er ontbreekt.
+
+Sluiten: `verkoopStatus: 'gesloten'`. Wis na de actie de bestelgegevens (mailbox en formulierdienst), zoals de site belooft.
+
+## Na registratie bij De Warmste Week
+
+De naam is een geregistreerd merk. Vul pas na registratie `dwwActieUrl` in, zet het officiële logo in `assets/img/`
+en verwijs ernaar met `dwwLogo`. Controleer dan ook de actievoorwaarden, onder meer wat "de opbrengst" betekent
+(de site zegt dat 100 % van de opbrengst naar het fonds gaat).
+
+## Lokaal bekijken
+
+```bash
+python3 -m http.server 8765
+```
+
+Open daarna <http://localhost:8765/>. Zie je een oude `config.js`, herlaad dan zonder cache (Cmd+Shift+R).
+Deze testserver kan geen formulieren ontvangen; bestellingen gaan naar je formulierdienst.
+
+## Testen
+
+Vereist Node 20 of nieuwer en Google Chrome (ander pad: zet `CHROME=/pad/naar/chrome`).
+
+```bash
+node --test tests/*.test.js
+```
+
+## Publiceren
+
+Wat op de branch `main` staat, is binnen ongeveer een minuut live.
+
+```bash
+git add -A
+```
+
+```bash
+git commit -m "Instellingen bijgewerkt"
+```
+
+```bash
+git push
+```
+
+GitHub Pages bewaart bestanden tot 10 minuten in de cache; even wachten of hard herladen.
+Iets terugdraaien: `git revert HEAD` en opnieuw pushen.
+
+## Mappen
+
+| Map | Inhoud |
+|---|---|
+| `assets/` | stijl, animatie (`vlammetje.*`), bestelflow (`bestel-logica.js`, `site.js`) en de tekening |
+| `logo/kit/` | logo, favicons en drukbestanden, met [gebruiksgids](logo/kit/README.md) |
+| `concepts/` | de eerdere ontwerpvoorstellen (niet geïndexeerd door zoekmachines) |
+| `openspec/changes/vlammetje-website/` | specificatie en takenlijst |
+| `tests/` | automatische controles |

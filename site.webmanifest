@@ -1,0 +1,14 @@
+{
+  "name": "Vlammetje",
+  "short_name": "Vlammetje",
+  "lang": "nl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#22140D",
+  "theme_color": "#22140D",
+  "icons": [
+    { "src": "logo/kit/web/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo/kit/web/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "logo/kit/web/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

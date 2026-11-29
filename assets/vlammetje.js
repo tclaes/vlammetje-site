@@ -17,8 +17,8 @@
     svg.innerHTML = `
       <filter id="vl-flakker" x="-10%" y="-10%" width="120%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="3" result="ruis">
-          <animate attributeName="baseFrequency" dur="2.2s" repeatCount="indefinite"
-                   values="0.018 0.045;0.022 0.06;0.016 0.05;0.018 0.045"/>
+          <animate attributeName="baseFrequency" dur="1.6s" repeatCount="indefinite" calcMode="discrete"
+                   values="0.018 0.045;0.019 0.049;0.021 0.055;0.022 0.06;0.019 0.056;0.016 0.05;0.016 0.047;0.017 0.045"/>
         </feTurbulence>
         <feDisplacementMap in="SourceGraphic" in2="ruis" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>`;
