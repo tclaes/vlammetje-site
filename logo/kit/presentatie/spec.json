@@ -1,0 +1,42 @@
+{
+  "brand": "Vlammetje",
+  "tagline": "Een warme thuis voor iedereen",
+  "brief": "Een vrijwillige actie ten voordele van De Warmste Week 2026 (thema: een warme thuis). Vlammetje, een handgetekend vlammetje dat zichzelf een knuffel geeft, staat op totebags. Het logo moet even warm en handgemaakt voelen als de tekening.",
+  "adjectives": ["warm", "handgemaakt", "speels", "teder", "hoopvol"],
+  "criteria": "Geslaagd als: de knuffel en 'een warme thuis' in één beeld zitten, het werkt in één kleur op een totebag, herkenbaar blijft op 16 px, en geen gewone vlam of vlam-in-een-hart is.",
+  "mockups": ["tote", "website", "sticker", "badge", "social", "favicon-tab"],
+  "nav": ["Vlammetje", "De Warmste Week", "Totebag"],
+  "brand_color": "#3A2416",
+  "tile_color": "#22140D",
+  "greyscale": false,
+  "final": true,
+  "deck_title": "logo en huisstijl",
+  "designer": "Tom",
+  "concepts": [
+    {
+      "name": "Warme thuis, stevig vast",
+      "symbol": "../symbool/vlammetje-symbool.svg",
+      "lockup": "../opstelling/vlammetje-liggend.svg",
+      "stacked": "../opstelling/vlammetje-staand.svg",
+      "symbol_on_tile": "../symbool/vlammetje-symbool-donker.svg",
+      "symbol_on_dark": "../symbool/vlammetje-symbool-donker.svg",
+      "lockup_on_dark": "../opstelling/vlammetje-liggend-donker.svg",
+      "stacked_on_tile": "../opstelling/vlammetje-staand-donker.svg",
+      "stacked_on_dark": "../opstelling/vlammetje-staand-donker.svg",
+      "idea": "Een handgetekend huisje waarvan de muur als een arm om het vlammetje slaat: een warme thuis is iemand die je vasthoudt.",
+      "rationale": [
+        "De knuffel uit de tekening wordt het teken: herkenbaar en eigen",
+        "Huis + vlam = het thema 'een warme thuis' in één beeld",
+        "Potloodstreken met drukverschil, zoals de kleurpotloodtekening",
+        "Werkt in één kleur (zeefdruk) en heeft een vereenvoudigde versie voor 16 px",
+        "Het j-puntje in het woordmerk is een mini-vlammetje"
+      ]
+    }
+  ],
+  "recommendation": "Gebruik de staande versie op de totebag, de liggende in de kop van de website, en het kleine symbool als favicon.",
+  "next_steps": [
+    "Logo en favicon in de website zetten",
+    "Drukbestand naar de drukker (DTF: PNG 300 dpi · zeefdruk: PDF in één kleur)",
+    "Merkonderzoek laten doen vóór commercieel gebruik"
+  ]
+}
