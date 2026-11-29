@@ -66,13 +66,64 @@
 
   .huis-podium { position: relative; justify-self: center; width: min(420px, 86vw); }
   .huis-lijn { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .huis-lijn path { fill: none; stroke: var(--creme); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+  .huis-lijn path { fill: none; stroke: var(--creme); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .huis-alles { filter: url(#krijt-boil); opacity: .92; }
+  .grond { opacity: .5; }
+
+  /* 1. het huisje wordt bij het laden ingetekend */
+  .huis-alles path { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.01; animation: teken 1s cubic-bezier(.6,.1,.3,1) forwards; }
+  .muren path:nth-child(1) { animation-delay: .1s; }
+  .dak path:nth-child(2) { animation-delay: .6s; }
+  .dak path:nth-child(1) { animation-delay: 1s; animation-duration: .5s; }
+  .grond { animation-delay: .9s !important; }
+  @keyframes teken { to { stroke-dashoffset: 0; } }
+
+  /* 2. het dak ademt mee met Vlammetje (zelfde ritme: 3,4 s) */
+  .dak { transform-box: view-box; transform-origin: 208px 168px; animation: dak-adem 3.4s ease-in-out infinite; }
+  @keyframes dak-adem { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(-.6deg); } }
+
+  /* 3. rookpluimpjes uit de schoorsteen */
+  .pluim { stroke: var(--zacht-donker) !important; stroke-width: 3 !important; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: pluim 3.6s ease-out infinite; animation-delay: 1.6s; }
+  .pluim:nth-child(2) { animation-delay: 2.8s; }
+  .pluim:nth-child(3) { animation-delay: 4s; }
+  @keyframes pluim {
+    0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+    15% { opacity: .75; }
+    100% { opacity: 0; transform: translate(16px, -74px) scale(1.4) rotate(14deg); }
+  }
+
+  /* 4. bij een knuffel wipt het dak op, de muren veren en er komen hartjes uit de schoorsteen */
+  .huis-podium.knuffel .dak { animation: dak-wip .9s cubic-bezier(.3,.7,.3,1.3); }
+  .huis-podium.knuffel .muren { transform-box: view-box; transform-origin: 211px 490px; animation: muren-veer .9s ease-out; }
+  @keyframes dak-wip {
+    0% { transform: none; }
+    25% { transform: translateY(-28px) rotate(-4deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+    75% { transform: translateY(-2px) rotate(-1deg); }
+    100% { transform: none; }
+  }
+  @keyframes muren-veer { 0% { transform: none; } 25% { transform: scale(1.04, .97); } 55% { transform: scale(.985, 1.02); } 100% { transform: none; } }
+  .rook-hart { fill: var(--vlamrood) !important; stroke: none !important; transform-box: fill-box; transform-origin: center; animation: rook-hart 1.7s ease-out forwards; }
+  @keyframes rook-hart {
+    0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+    20% { opacity: 1; transform: translate(calc(var(--dx) * .3), -22px) scale(1.15); }
+    100% { opacity: 0; transform: translate(var(--dx), -120px) scale(.8) rotate(var(--r)); }
+  }
+  .krabbel.k1 { animation: wiebel 2.4s ease-in-out infinite; }
+  @keyframes wiebel { 50% { rotate: 4deg; translate: 0 -3px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .huis-alles { filter: none; }
+    .huis-alles path { animation: none; stroke-dashoffset: 0; }
+    .dak, .huis-podium.knuffel .dak, .huis-podium.knuffel .muren, .krabbel.k1 { animation: none; }
+    .rook { display: none; }
+  }
   .huis-binnen { position: relative; aspect-ratio: 42 / 50; display: grid; place-items: end center; padding-bottom: 7%; }
   .huis-binnen .vlammetje { --vl-hoogte: min(380px, 86vw * .9); color: var(--krijtgeel); }
   .krabbel { position: absolute; font-family: Gaegu, cursive; font-size: 1.45rem; line-height: 1.05; color: var(--krijtgeel); white-space: nowrap; pointer-events: none; }
   .krabbel svg { display: block; }
   .krabbel.k1 { right: 92%; bottom: 20%; transform: rotate(-7deg); text-align: right; }
-  .krabbel.k2 { left: 86%; top: 12%; transform: rotate(6deg); color: var(--zacht-donker); font-size: 1.25rem; }
+  .krabbel.k2 { left: 95%; top: 40%; transform: rotate(6deg); color: var(--zacht-donker); font-size: 1.25rem; }
 
   /* gescheurde papierrand van donker naar licht */
   .scheur { display: block; width: 100%; height: 46px; margin-top: -1px; }
@@ -170,7 +221,7 @@
     .hero { text-align: center; padding-top: 6px; }
     .hero p { margin-inline: auto; }
     .acties { justify-content: center; }
-    .huis-podium { order: -1; width: min(300px, 78vw); }
+    .huis-podium { order: -1; width: min(300px, 78vw); margin-top: 36px; }
     .krabbel.k2 { display: none; }
     .huis-podium { margin-bottom: 30px; }
     .krabbel.k1 { right: auto; left: 50%; bottom: -34px; transform: translateX(-50%) rotate(-3deg); font-size: 1.3rem; }
@@ -212,11 +263,31 @@
 
       <div class="huis-podium">
         <!-- handgetekend huisje: lijnen bewust een beetje scheef -->
-        <svg class="huis-lijn" viewBox="0 0 420 500" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M14 168 L208 14 L408 170"/>
-          <path d="M40 150 C38 260, 42 380, 40 488 C150 492, 280 486, 384 490 C380 380, 386 260, 382 150"/>
-          <path d="M300 92 L302 40 L338 41 L337 120"/>
-          <path d="M22 492 L400 488" style="opacity:.5"/>
+        <svg class="huis-lijn" viewBox="0 0 420 500" aria-hidden="true">
+          <defs>
+            <!-- "line boil": de krijtlijnen trillen zoals in een handgetekende animatie -->
+            <filter id="krijt-boil" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1">
+                <animate attributeName="seed" values="1;7;13;4" dur="0.6s" calcMode="discrete" repeatCount="indefinite"/>
+              </feTurbulence>
+              <feDisplacementMap in="SourceGraphic" scale="4"/>
+            </filter>
+          </defs>
+          <g class="huis-alles">
+            <g class="muren">
+              <path pathLength="1" d="M40 150 C38 260, 42 380, 40 488 C150 492, 280 486, 384 490 C380 380, 386 260, 382 150"/>
+              <path pathLength="1" class="grond" d="M22 492 L400 488"/>
+            </g>
+            <g class="dak">
+              <path pathLength="1" d="M300 92 L302 40 L338 41 L337 120"/>
+              <path pathLength="1" d="M14 168 L208 14 L408 170"/>
+            </g>
+          </g>
+          <g class="rook">
+            <path class="pluim" d="M320 30 c-9 -6 9 -14 0 -22 c-9 -7 9 -15 0 -22"/>
+            <path class="pluim" d="M320 30 c-9 -6 9 -14 0 -22 c-9 -7 9 -15 0 -22"/>
+            <path class="pluim" d="M320 30 c-9 -6 9 -14 0 -22 c-9 -7 9 -15 0 -22"/>
+          </g>
         </svg>
         <div class="huis-binnen">
           <button class="vlammetje" data-vlammetje data-src="../../assets/img/vlammetje-800.webp" data-srcset="../../assets/img/vlammetje-800.webp 334w, ../../assets/img/vlammetje-1600.webp 668w"></button>
@@ -300,6 +371,39 @@
   </div>
 </footer>
 
+<script>
+  // Het huisje reageert op Vlammetjes knuffel
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const NS = 'http://www.w3.org/2000/svg';
+    let knuffels = 0;
+    document.addEventListener('vlammetje:knuffel', (e) => {
+      const podium = e.target.closest('.huis-podium');
+      if (!podium) return;
+      podium.classList.remove('knuffel');
+      void podium.offsetWidth;
+      podium.classList.add('knuffel');
+      setTimeout(() => podium.classList.remove('knuffel'), 950);
+
+      const hint = podium.querySelector('.krabbel.k1');
+      if (hint) hint.firstChild.textContent = ['nog eens! ♥ ', 'hihi, dat kriebelt ', 'warm hè? ♥ '][knuffels++ % 3];
+
+      if (reduce.matches) return;
+      const rook = podium.querySelector('.rook');
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const h = document.createElementNS(NS, 'path');
+          h.setAttribute('class', 'rook-hart');
+          h.setAttribute('d', 'M320 34 c-8 -7 -12 -13 -7 -17 c3 -2 6 0 7 3 c1 -3 4 -5 7 -3 c5 4 1 10 -7 17 z');
+          h.style.setProperty('--dx', `${(Math.random() - .3) * 70}px`);
+          h.style.setProperty('--r', `${(Math.random() - .5) * 50}deg`);
+          rook.append(h);
+          h.addEventListener('animationend', () => h.remove());
+        }, 180 + i * 160);
+      }
+    });
+  })();
+</script>
 <script src="../../assets/vlammetje.js" defer></script>
 <script src="../../assets/concept-bestel.js" defer></script>
 </body>
