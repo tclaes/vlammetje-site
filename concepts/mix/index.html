@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="../../logo/kit/web/favicon.ico" sizes="48x48">
+<link rel="icon" href="../../logo/kit/web/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../logo/kit/web/apple-touch-icon.png">
+<meta name="theme-color" content="#22140D">
 <link rel="stylesheet" href="../../assets/vlammetje.css">
 <style>
   :root {
@@ -54,8 +58,9 @@
     background: radial-gradient(60% 70% at 72% 55%, rgb(238 138 42 / .16), transparent 70%);
   }
   nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; position: relative; }
-  .merk { font-family: Gaegu, cursive; font-weight: 700; font-size: 2rem; color: var(--creme); text-decoration: none; }
-  .merk span { color: var(--krijtgeel); }
+  .merk { display: block; line-height: 0; border-radius: 8px; }
+  .merk img { height: 58px; width: auto; }
+  .merk:focus-visible { outline: 3px solid var(--krijtgeel); outline-offset: 6px; }
 
   .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: center; padding: 30px 0 40px; position: relative; }
   .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); color: var(--creme); }
@@ -215,8 +220,10 @@
 
   footer { text-align: center; padding: 30px 0 70px; color: var(--zacht); }
   footer .hand { font-size: 1.7rem; color: var(--inkt); }
+  footer .voet-logo { width: 132px; height: auto; display: block; margin: 0 auto 6px; }
 
   @media (max-width: 860px) {
+    .merk img { height: 46px; }
     .hero, .tote-kader { grid-template-columns: 1fr; }
     .hero { text-align: center; padding-top: 6px; }
     .hero p { margin-inline: auto; }
@@ -247,7 +254,7 @@
 <div class="donker">
   <div class="wrap">
     <nav>
-      <a class="merk" href="#">Vlam<span>metje</span></a>
+      <a class="merk" href="#" aria-label="Vlammetje, naar boven"><img src="../../logo/kit/opstelling/vlammetje-liggend-donker.svg" alt="Vlammetje" width="165" height="46"></a>
       <a class="knop lijn" href="#totebag">Totebag</a>
     </nav>
 
@@ -366,6 +373,7 @@
 
 <footer>
   <div class="wrap">
+    <img class="voet-logo" src="../../logo/kit/opstelling/vlammetje-staand.svg" alt="Vlammetje" width="132" height="102">
     <p class="hand">warmte geef je door ♥</p>
     <p>Vlammetje · een vrijwillige actie ten voordele van De Warmste Week 2026</p>
   </div>
