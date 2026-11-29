@@ -4,7 +4,7 @@
 
 - [x] 1.1 Repo `tclaes/vlammetje-site` aanmaken en OpenSpec initialiseren; verifieer dat `openspec validate vlammetje-website` slaagt
 - [x] 1.2 Tekening bijsnijden en exporteren naar `assets/img/vlammetje-800.webp` en `-1600.webp` (+ PNG-fallback); verifieer dat 800-versie < 250 kB is
-- [ ] 1.3 GitHub Pages inschakelen vanaf `main`; verifieer dat de publieke URL laadt
+- [x] 1.3 GitHub Pages inschakelen vanaf `main`; verifieer dat de publieke URL laadt
 
 ## 2. Concepten en keuze
 
