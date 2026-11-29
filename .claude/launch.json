@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vlammetje",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "/Users/tomclaes/Library/CloudStorage/OneDrive-Personal/warmste-week/vlammetje-site"
+      ],
+      "port": 8765,
+      "autoPort": false
+    }
+  ]
+}

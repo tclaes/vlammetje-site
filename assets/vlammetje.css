@@ -1,0 +1,157 @@
+/* Vlammetje: geanimeerde kleurpotloodtekening.
+   Gebruik: <button class="vlammetje" data-vlammetje>…</button> (zie vlammetje.js).
+   Grootte via --vl-hoogte op het element. */
+
+.vlammetje {
+  --vl-hoogte: min(62vh, 520px);
+  --vl-gloed: 255 170 60;
+  position: relative;
+  display: inline-block;
+  height: var(--vl-hoogte);
+  aspect-ratio: 334 / 800;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 40% 40% 30% 30%;
+}
+.vlammetje:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: 12px;
+}
+
+/* Warme gloed achter het personage */
+.vl-gloed {
+  position: absolute;
+  inset: -30% -70%;
+  background: radial-gradient(closest-side, rgb(var(--vl-gloed) / .55), rgb(var(--vl-gloed) / .18) 55%, transparent 75%);
+  animation: vl-gloed 3.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vl-figuur {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: vl-adem 3.4s ease-in-out infinite;
+  z-index: 1;
+}
+.vl-figuur img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Onderste deel: stil. Bovenste deel (vlamtoppen): flakkert via SVG-filter. */
+.vl-basis {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 27%, #000 27.6%);
+          mask-image: linear-gradient(to bottom, transparent 27%, #000 27.6%);
+}
+.vl-toppen {
+  filter: url(#vl-flakker);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 37%);
+          mask-image: linear-gradient(to bottom, #000 30%, transparent 37%);
+  transform-origin: 50% 34%;
+  animation: vl-toppen 1.7s ease-in-out infinite alternate;
+}
+
+/* Ooglid in de lichtgele krijtkleur rond het oog */
+.vl-ooglid {
+  position: absolute;
+  left: 31.6%;
+  top: 33.9%;
+  width: 7.4%;
+  height: 6.4%;
+  border-radius: 50%;
+  background: #fbf8b4;
+  box-shadow: 0 0 3px 2px #fbf8b4;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.vl-ooglid::after { /* gesloten oogje */
+  content: "";
+  position: absolute;
+  left: 22%; right: 22%; top: 38%; height: 30%;
+  border-bottom: max(1.5px, calc(var(--vl-hoogte) * .004)) solid #2a1a10;
+  border-radius: 50%;
+}
+.vlammetje.knipper .vl-ooglid { animation: vl-knipper .26s ease-in-out; }
+
+/* Knuffel: even steviger vastpakken */
+.vlammetje.knuffel .vl-figuur { animation: vl-knuffel .9s cubic-bezier(.3,.7,.3,1.2); }
+.vlammetje.knuffel .vl-gloed { animation: vl-gloed-knuffel .9s ease-out; }
+
+/* Vonkjes en hartjes */
+.vl-vonken { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: visible; }
+.vl-vonk {
+  position: absolute;
+  bottom: var(--y, 60%);
+  left: var(--x, 50%);
+  width: var(--s, 6px);
+  height: var(--s, 6px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c4, #ffb02e 55%, #e2482b);
+  opacity: 0;
+  animation: vl-vonk var(--d, 2.6s) ease-out forwards;
+}
+.vl-hartje {
+  position: absolute;
+  bottom: 55%;
+  left: var(--x, 50%);
+  font-size: var(--s, 22px);
+  line-height: 1;
+  color: #e2482b;
+  opacity: 0;
+  animation: vl-hartje 1.4s ease-out forwards;
+}
+
+@keyframes vl-adem {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.018, .982) translateY(.4%); }
+}
+@keyframes vl-toppen {
+  from { transform: skewX(-1.2deg) scaleY(1); }
+  to   { transform: skewX(1.4deg) scaleY(1.025); }
+}
+@keyframes vl-gloed {
+  0%, 100% { opacity: .8; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.06); }
+}
+@keyframes vl-gloed-knuffel {
+  0% { opacity: 1; transform: scale(1); }
+  35% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: .8; transform: scale(1); }
+}
+@keyframes vl-knipper {
+  0%, 100% { transform: scaleY(0); }
+  45%, 60% { transform: scaleY(1); }
+}
+@keyframes vl-knuffel {
+  0%   { transform: scale(1, 1); }
+  25%  { transform: scale(.93, 1.04); }
+  45%  { transform: scale(.95, 1.02) rotate(-1.5deg); }
+  65%  { transform: scale(.95, 1.02) rotate(1.5deg); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes vl-vonk {
+  0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+  12%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), calc(var(--vl-hoogte) * -.55)) scale(.3); }
+}
+@keyframes vl-hartje {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); }
+  20%  { opacity: 1; transform: translate(calc(var(--dx) * .3), -20px) scale(1.1) rotate(var(--r)); }
+  100% { opacity: 0; transform: translate(var(--dx), -140px) scale(.8) rotate(var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-gloed, .vl-figuur, .vl-toppen,
+  .vlammetje.knuffel .vl-figuur, .vlammetje.knuffel .vl-gloed { animation: none; }
+  .vl-toppen { filter: none; }
+  .vl-vonken { display: none; }
+}

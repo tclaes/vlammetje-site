@@ -8,7 +8,7 @@
 
 ## 2. Concepten en keuze
 
-- [ ] 2.1 Drie conceptpagina's maken (Haardvuur, Krijtpapier, Tegen de kou) met gedeelde animatie in `concepts/`; verifieer in de browser op 375 px en desktop
+- [x] 2.1 Drie conceptpagina's maken (Haardvuur, Krijtpapier, Tegen de kou) met gedeelde animatie in `concepts/`; verifieer in de browser op 375 px en desktop
 - [ ] 2.2 Tom kiest een concept (of combinatie); keuze noteren in design.md
 
 ## 3. Vlammetje-animatie (definitief)
