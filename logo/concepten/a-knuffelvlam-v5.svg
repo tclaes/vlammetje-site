@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A · Knuffelvlam: het personage vereenvoudigd: zachte vlamtoppen, één oog, een arm van rechts om zichzelf, weg van het gezicht, twee voetjes -->
+  <path fill="#000" fill-rule="evenodd" d="
+    M84 242 C68 242 60 232 60 216
+    C58 186 58 150 66 128 C72 110 84 98 94 84
+    C104 68 108 48 104 28 C103 22 102 18 100 12
+    C124 26 140 48 144 74
+    C150 64 154 54 154 42
+    C168 56 174 70 172 84
+    C178 80 184 74 188 66
+    C198 92 200 130 198 168
+    L198 216 C198 232 190 242 176 242
+    C162 242 150 240 142 234 C136 228 120 228 114 234 C106 240 96 242 84 242 Z
+    M93 96 a7 10 0 1 0 14 0 a7 10 0 1 0 -14 0 Z"/>
+  <path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
+        d="M202 150 C160 152 118 170 92 192 C78 204 88 224 106 216 C130 206 162 202 200 202"/>
+</svg>

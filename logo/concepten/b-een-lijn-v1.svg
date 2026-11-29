@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- B · Eén lijn: huisje en vlammetje in één doorlopende lijn -->
+  <path fill="none" stroke="#000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="
+    M44 212 V114 L128 42 L212 114 V226 H160
+    C168 204 170 182 162 160
+    C156 146 146 134 138 104
+    C126 124 122 140 124 160
+    C116 156 110 150 106 140
+    C94 162 92 196 104 226
+    H24"/>
+</svg>
