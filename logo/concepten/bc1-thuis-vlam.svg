@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- B+C · 1: de muren-armen van B rond de gevulde vlam van C; handen open onderaan -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <path fill="#000" transform="translate(58.9 91.3) scale(0.54)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+</svg>

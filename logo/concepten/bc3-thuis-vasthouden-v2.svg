@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- B+C · 3 v2: de muren-armen buigen naar binnen en de handen rusten tegen de flanken van de vlam -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118 L128 38 L226 118"/></g>
+  <path fill="#000" transform="translate(52.4 80) scale(0.59)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="29">
+      <path d="M54 150 C54 196 66 216 96 196"/>
+      <path d="M202 150 C202 196 190 216 160 196"/>
+    </g>
+    <g stroke="#000" stroke-width="15">
+      <path d="M54 106 V150 C54 196 66 216 96 196"/>
+      <path d="M202 106 V150 C202 196 190 216 160 196"/>
+    </g>
+  </g>
+</svg>

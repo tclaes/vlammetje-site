@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="840" viewBox="0 0 1600 840"><defs><filter id="grey"><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="1600" height="840" fill="#f7f7f4"/><text x="60" y="78" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#161616">Vlammetje — mix B + C</text><text x="60" y="116" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#6b6b6b">ronde 2 · zwart-wit · symbolen</text><rect x="60" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#161616" stroke-width="2"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 1: de muren-armen van B rond de gevulde vlam van C; handen open onderaan -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <path fill="#000" transform="translate(58.9 91.3) scale(0.54)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="90" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 1: de muren-armen van B rond de gevulde vlam van C; handen open onderaan -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <path fill="#000" transform="translate(58.9 91.3) scale(0.54)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+</svg>
+</g><text x="122" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="180" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 1: de muren-armen van B rond de gevulde vlam van C; handen open onderaan -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <path fill="#000" transform="translate(58.9 91.3) scale(0.54)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+</svg>
+</g><text x="196" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="238" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 1: de muren-armen van B rond de gevulde vlam van C; handen open onderaan -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <path fill="#000" transform="translate(58.9 91.3) scale(0.54)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+</svg>
+</g><text x="246" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="90.0" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">A · Thuis houdt vlam</text><text x="90.0" y="664" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#161616" letter-spacing="1.5">RECOMMENDED</text><text x="90.0" y="698" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">De muren-armen omringen de gevulde vlam, de</text><text x="90.0" y="724" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">handen open onderaan.</text><rect x="562.667" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 2: dubbele knuffel: het huis houdt de vlam vast, en de vlam slaat ook zelf een arm om zich heen -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <g transform="translate(52.4 85.8) scale(0.59)">
+    <path fill="#000" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+    <path fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M54 144 C96 144 146 162 172 184 C188 198 176 222 156 212 C130 200 98 194 56 194"/>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="592.667" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 2: dubbele knuffel: het huis houdt de vlam vast, en de vlam slaat ook zelf een arm om zich heen -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <g transform="translate(52.4 85.8) scale(0.59)">
+    <path fill="#000" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+    <path fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M54 144 C96 144 146 162 172 184 C188 198 176 222 156 212 C130 200 98 194 56 194"/>
+  </g>
+</svg>
+</g><text x="624.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="682.667" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 2: dubbele knuffel: het huis houdt de vlam vast, en de vlam slaat ook zelf een arm om zich heen -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <g transform="translate(52.4 85.8) scale(0.59)">
+    <path fill="#000" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+    <path fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M54 144 C96 144 146 162 172 184 C188 198 176 222 156 212 C130 200 98 194 56 194"/>
+  </g>
+</svg>
+</g><text x="698.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="740.667" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 2: dubbele knuffel: het huis houdt de vlam vast, en de vlam slaat ook zelf een arm om zich heen -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 118 L128 38 L226 118"/>
+    <path d="M54 106 V184 C54 216 72 230 94 230"/>
+    <path d="M202 106 V184 C202 216 184 230 162 230"/>
+  </g>
+  <g transform="translate(52.4 85.8) scale(0.59)">
+    <path fill="#000" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+    <path fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M54 144 C96 144 146 162 172 184 C188 198 176 222 156 212 C130 200 98 194 56 194"/>
+  </g>
+</svg>
+</g><text x="748.667" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="592.6666666666667" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">B · Dubbele knuffel</text><text x="592.6666666666667" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">Het huis houdt de vlam vast, en de vlam</text><text x="592.6666666666667" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">slaat ook zelf een arm om zich heen.</text><rect x="1065.33" y="150" width="474.667" height="630" rx="18" fill="#fff" stroke="#e4e4e0" stroke-width="1"/><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="190" width="414.667" height="300" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 3 v2: de muren-armen buigen naar binnen en de handen rusten tegen de flanken van de vlam -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118 L128 38 L226 118"/></g>
+  <path fill="#000" transform="translate(52.4 80) scale(0.59)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="29">
+      <path d="M54 150 C54 196 66 216 96 196"/>
+      <path d="M202 150 C202 196 190 216 160 196"/>
+    </g>
+    <g stroke="#000" stroke-width="15">
+      <path d="M54 106 V150 C54 196 66 216 96 196"/>
+      <path d="M202 106 V150 C202 196 190 216 160 196"/>
+    </g>
+  </g>
+</svg>
+</g><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1095.33" y="516" width="64" height="64" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 3 v2: de muren-armen buigen naar binnen en de handen rusten tegen de flanken van de vlam -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118 L128 38 L226 118"/></g>
+  <path fill="#000" transform="translate(52.4 80) scale(0.59)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="29">
+      <path d="M54 150 C54 196 66 216 96 196"/>
+      <path d="M202 150 C202 196 190 216 160 196"/>
+    </g>
+    <g stroke="#000" stroke-width="15">
+      <path d="M54 106 V150 C54 196 66 216 96 196"/>
+      <path d="M202 106 V150 C202 196 190 216 160 196"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1127.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">64px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1185.33" y="548" width="32" height="32" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 3 v2: de muren-armen buigen naar binnen en de handen rusten tegen de flanken van de vlam -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118 L128 38 L226 118"/></g>
+  <path fill="#000" transform="translate(52.4 80) scale(0.59)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="29">
+      <path d="M54 150 C54 196 66 216 96 196"/>
+      <path d="M202 150 C202 196 190 216 160 196"/>
+    </g>
+    <g stroke="#000" stroke-width="15">
+      <path d="M54 106 V150 C54 196 66 216 96 196"/>
+      <path d="M202 106 V150 C202 196 190 216 160 196"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1201.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">32px</text><g filter="url(#grey)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" x="1243.33" y="564" width="16" height="16" preserveAspectRatio="xMidYMid meet">
+  <!-- B+C · 3 v2: de muren-armen buigen naar binnen en de handen rusten tegen de flanken van de vlam -->
+  <g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M30 118 L128 38 L226 118"/></g>
+  <path fill="#000" transform="translate(52.4 80) scale(0.59)" d="M128 242 C82 242 56 214 58 170 C60 126 94 98 108 60 C113 44 114 30 110 14 C138 38 152 64 154 90 C164 82 170 72 172 58 C196 92 200 132 198 172 C196 216 170 242 128 242 Z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="29">
+      <path d="M54 150 C54 196 66 216 96 196"/>
+      <path d="M202 150 C202 196 190 216 160 196"/>
+    </g>
+    <g stroke="#000" stroke-width="15">
+      <path d="M54 106 V150 C54 196 66 216 96 196"/>
+      <path d="M202 106 V150 C202 196 190 216 160 196"/>
+    </g>
+  </g>
+</svg>
+</g><text x="1251.33" y="600" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8a8a8a" text-anchor="middle">16px</text><text x="1095.3333333333335" y="636" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#161616">C · Stevig vast</text><text x="1095.3333333333335" y="670" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">De armen buigen naar binnen en pakken de</text><text x="1095.3333333333335" y="696" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" fill="#555">vlam rond het middel vast.</text></svg>
