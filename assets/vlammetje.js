@@ -28,13 +28,14 @@
   function opbouwen(el) {
     const src = el.dataset.src || 'assets/img/vlammetje-800.webp';
     const srcset = el.dataset.srcset || '';
+    const sizes = el.dataset.sizes || '(max-width: 600px) 60vw, 260px';
     el.setAttribute('aria-label', el.dataset.label || ALT);
     if (el.tagName !== 'BUTTON') { el.setAttribute('role', 'button'); el.tabIndex = 0; }
     el.innerHTML = `
       <span class="vl-gloed" aria-hidden="true"></span>
       <span class="vl-figuur" aria-hidden="true">
-        <img class="vl-basis" src="${src}" ${srcset ? `srcset="${srcset}"` : ''} sizes="(max-width: 600px) 60vw, 260px" alt="" decoding="async">
-        <img class="vl-toppen" src="${src}" ${srcset ? `srcset="${srcset}"` : ''} sizes="(max-width: 600px) 60vw, 260px" alt="" decoding="async">
+        <img class="vl-basis" src="${src}" ${srcset ? `srcset="${srcset}"` : ''} sizes="${sizes}" alt="" decoding="async">
+        <img class="vl-toppen" src="${src}" ${srcset ? `srcset="${srcset}"` : ''} sizes="${sizes}" alt="" decoding="async">
         <span class="vl-ooglid"></span>
       </span>
       <span class="vl-vonken" aria-hidden="true"></span>`;

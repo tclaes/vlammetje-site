@@ -16,7 +16,9 @@
 <meta name="theme-color" content="#22140D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<!-- Lettertypes laden zonder het tekenen van de pagina tegen te houden -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=Gaegu:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400&family=Gaegu:wght@700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/vlammetje.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="config.js" defer></script>
@@ -78,7 +80,7 @@
           </g>
         </svg>
         <div class="huis-binnen">
-          <button type="button" class="vlammetje" data-vlammetje data-src="assets/img/vlammetje-800.webp" data-srcset="assets/img/vlammetje-800.webp 334w, assets/img/vlammetje-1600.webp 668w" aria-label="Vlammetje, een geel-oranje vlammetje dat zichzelf een knuffel geeft. Klik voor een warme knuffel."><img class="vl-zonder-script" src="assets/img/vlammetje-800.webp" srcset="assets/img/vlammetje-800.webp 334w, assets/img/vlammetje-1600.webp 668w" sizes="(max-width: 600px) 60vw, 260px" width="334" height="800" alt="" fetchpriority="high"></button>
+          <button type="button" class="vlammetje" data-vlammetje data-sizes="(max-width: 480px) 33vw, 160px" data-src="assets/img/vlammetje-800.webp" data-srcset="assets/img/vlammetje-800.webp 334w, assets/img/vlammetje-1600.webp 668w" aria-label="Vlammetje, een geel-oranje vlammetje dat zichzelf een knuffel geeft. Klik voor een warme knuffel."><img class="vl-zonder-script" src="assets/img/vlammetje-800.webp" srcset="assets/img/vlammetje-800.webp 334w, assets/img/vlammetje-1600.webp 668w" sizes="(max-width: 480px) 33vw, 160px" width="334" height="800" alt="" fetchpriority="high"></button>
         </div>
         <span class="krabbel k1" aria-hidden="true">tik eens op mij! ♥<svg width="80" height="28" viewBox="0 0 80 28"><path d="M4 6 C26 4, 52 8, 74 22 M74 22 l-12 -1 M74 22 l-3 -11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
         <span class="krabbel k2" aria-hidden="true">getekend met<br>kleurpotlood ✏️</span>

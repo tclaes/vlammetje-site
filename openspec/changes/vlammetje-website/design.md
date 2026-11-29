@@ -66,6 +66,7 @@ De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgef
 - Animaties en SVG-filters pauzeren buiten beeld; bij weinig geheugen of databesparing staan de filters uit.
 - De conceptpagina's blijven bestaan onder `concepts/` met `noindex`.
 - Lettertypes komen van Google Fonts; de privacytekst vermeldt dat. Zelf hosten kan later.
+- Voor de mobiele snelheid laadt de lettertype-stylesheet niet-blokkerend en vraagt de browser de tekening op de getoonde grootte op.
 
 ## Risks / Trade-offs
 

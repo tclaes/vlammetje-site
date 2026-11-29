@@ -46,10 +46,10 @@ en verwijs ernaar met `dwwLogo`. Controleer dan ook de actievoorwaarden, onder m
 ## Lokaal bekijken
 
 ```bash
-python3 -m http.server 8765
+python3 -m http.server 8791
 ```
 
-Open daarna <http://localhost:8765/>. Zie je een oude `config.js`, herlaad dan zonder cache (Cmd+Shift+R).
+Open daarna <http://localhost:8791/>. Zie je een oude `config.js`, herlaad dan zonder cache (Cmd+Shift+R).
 Deze testserver kan geen formulieren ontvangen; bestellingen gaan naar je formulierdienst.
 
 ## Testen
