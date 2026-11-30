@@ -19,10 +19,11 @@
   if (ontbreekt.length) console.warn('Verkoop staat op "open", maar dit ontbreekt in config.js:', ontbreekt.join(', '));
 
   $$('[data-status]').forEach((el) => { el.hidden = el.dataset.status !== status; });
-  const knopTekst = { open: 'Ik wil een totebag', binnenkort: 'Bekijk de totebag', gesloten: 'De totebag' };
+  const knopTekst = { open: 'Geef warmte ♥', binnenkort: 'Bekijk de totebag', gesloten: 'De totebag' };
   $$('[data-totebag-knop]').forEach((el) => { el.textContent = knopTekst[status]; });
 
-  if (L.prijsGeldig(C.prijs)) $('[data-prijs]').textContent = L.euro(C.prijs);
+  // De oproep om te geven verdwijnt zodra de verkoop gesloten is
+  $$('[data-warm-cta]').forEach((el) => { el.hidden = status === 'gesloten'; });
   if (tekst(C.materiaal)) $('[data-materiaal]').textContent = tekst(C.materiaal);
   if (tekst(C.formaat)) $('[data-formaat]').textContent = tekst(C.formaat);
 
@@ -69,7 +70,8 @@
 
     const knop = $('button[type="submit"]', form);
     const formfout = $('[data-formfout]');
-    const gecontroleerd = ['naam', 'email', 'aantal'];
+    const gecontroleerd = ['naam', 'email', 'aantal', 'gift'];
+    const gift = form.elements.gift;
     const aangepast = new Set();
     let bezig = false;
 
@@ -81,27 +83,49 @@
       fout.textContent = melding || '';
       fout.hidden = !melding;
       veld.setAttribute('aria-invalid', melding ? 'true' : 'false');
-      if (melding) veld.setAttribute('aria-describedby', fout.id);
+      const beschrijving = [veld.dataset.hulp, melding && fout.id].filter(Boolean).join(' ');
+      if (beschrijving) veld.setAttribute('aria-describedby', beschrijving);
       else veld.removeAttribute('aria-describedby');
     }
 
-    function toonTotaal() {
-      const aantal = form.elements.aantal.value;
-      $('[data-totaal]').textContent = L.aantalGeldig(aantal) ? L.euro(L.totaal(C.prijs, aantal)) : '–';
+    // Voorgestelde bedragen: knoppen die het bedragveld invullen
+    const knoppen = L.suggesties(C).map((bedrag) => {
+      const k = maak('button', { type: 'button', class: 'gift-knop', 'aria-pressed': 'false' }, `€ ${String(bedrag).replace('.', ',')}`);
+      k.dataset.bedrag = bedrag;
+      k.addEventListener('click', () => {
+        gift.value = String(bedrag).replace('.', ',');
+        gift.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      return k;
+    });
+    $('[data-suggesties]').replaceChildren(...knoppen);
+
+    function toonGift() {
+      const bedrag = L.bedragLezen(gift.value);
+      $('[data-gift-totaal]').textContent = bedrag > 0 ? L.euro(bedrag) : '–';
+      knoppen.forEach((k) => k.setAttribute('aria-pressed', String(Number(k.dataset.bedrag) === bedrag)));
+      const { niveau, tekst: boodschap } = L.warmte(gift.value, C);
+      $('[data-warmte]').dataset.warmte = niveau;
+      $('[data-warmte-tekst]').textContent = boodschap;
+      $('[data-gift-hulp]').textContent = `Jij kiest. Minstens ${L.euro(L.minimumGift(C, form.elements.aantal.value))}.`;
     }
 
     gecontroleerd.forEach((n) => form.elements[n].setAttribute('aria-invalid', 'false'));
-    toonTotaal();
+    gift.setAttribute('aria-describedby', gift.dataset.hulp);
+    toonGift();
 
     form.addEventListener('input', (e) => {
-      const naam = e.target.name;
-      aangepast.add(naam);
-      if (e.target.getAttribute('aria-invalid') === 'true' && !L.valideer(lees())[naam]) toonFout(naam, '');
-      toonTotaal();
+      aangepast.add(e.target.name);
+      // Fouten verdwijnen zodra ze opgelost zijn, ook als een ander veld ze oplost (aantal bepaalt de minimumgift)
+      const fouten = L.valideer(lees(), C);
+      gecontroleerd.forEach((n) => {
+        if (form.elements[n].getAttribute('aria-invalid') === 'true' && !fouten[n]) toonFout(n, '');
+      });
+      toonGift();
     });
     form.addEventListener('focusout', (e) => {
       const naam = e.target.name;
-      if (gecontroleerd.includes(naam) && aangepast.has(naam)) toonFout(naam, L.valideer(lees())[naam]);
+      if (gecontroleerd.includes(naam) && aangepast.has(naam)) toonFout(naam, L.valideer(lees(), C)[naam]);
     });
 
     form.addEventListener('submit', async (e) => {
@@ -109,7 +133,7 @@
       if (bezig) return;
       formfout.replaceChildren();
       const waarden = lees();
-      const fouten = L.valideer(waarden);
+      const fouten = L.valideer(waarden, C);
       gecontroleerd.forEach((n) => toonFout(n, fouten[n]));
       const eerste = gecontroleerd.find((n) => fouten[n]);
       if (eerste) { form.elements[eerste].focus(); return; }
@@ -117,7 +141,7 @@
       // Honeypot: mensen zien dit veld niet
       if (waarden.website_hp) { formfout.textContent = 'Versturen lukte niet. Herlaad de pagina en probeer opnieuw.'; return; }
 
-      const bestelling = L.maakBestelling(waarden, C);
+      const bestelling = L.maakBestelling(waarden);
       if (!L.httpsGeldig(C.formEndpoint)) { bevestig(bestelling, 'mail'); return; }
 
       bezig = true;
@@ -143,7 +167,7 @@
   async function verstuur(b) {
     const data = new FormData();
     const onderwerp = `Bestelling totebag: ${b.naam}`;
-    const velden = { ...C.formExtraVelden, ...b, totaal: L.euro(b.totaal), _subject: onderwerp, subject: onderwerp };
+    const velden = { ...C.formExtraVelden, ...b, gift: L.euro(b.gift), _subject: onderwerp, subject: onderwerp };
     Object.entries(velden).forEach(([k, v]) => data.append(k, v));
     const stop = new AbortController();
     const klok = setTimeout(() => stop.abort(), 15000);
@@ -166,16 +190,16 @@
         maak('h3', {}, 'Nog één stap!'),
         maak('p', {}, 'Je bestelling is pas verstuurd als je de e-mail hieronder verzendt.'),
         maak('p', {}, maak('a', { class: 'knop', href: L.mailtoLink(C, b) }, 'Verstuur je bestelling per e-mail')),
-        maak('p', {}, `Betaal daarna voor je ${stuks}:`),
+        maak('p', {}, `Schrijf daarna je gift voor je ${stuks} over:`),
       );
     } else {
       delen.push(
         maak('h3', {}, `Dankjewel, ${b.naam}! ♥`),
-        maak('p', {}, `We hebben je bestelling van ${stuks} ontvangen. Schrijf het bedrag over:`),
+        maak('p', {}, `We hebben je bestelling van ${stuks} ontvangen. Schrijf nu je gift over:`),
       );
     }
     const lijst = maak('dl');
-    [['Bedrag', L.euro(b.totaal)], ['Rekening', L.ibanTonen(C.iban)], ['Begunstigde', tekst(C.begunstigde)], ['Mededeling', b.mededeling]]
+    [['Bedrag', L.euro(b.gift)], ['Rekening', L.ibanTonen(C.iban)], ['Begunstigde', tekst(C.begunstigde)], ['Mededeling', b.mededeling]]
       .forEach(([dt, dd]) => lijst.append(maak('dt', {}, dt), maak('dd', {}, dd)));
     delen.push(lijst);
 

@@ -12,7 +12,8 @@ Alles wat verandert, staat in [`config.js`](config.js). **Dat bestand is openbaa
 | Instelling | Wat |
 |---|---|
 | `verkoopStatus` | `'binnenkort'`, `'open'` of `'gesloten'` |
-| `prijs` | euro per totebag, met een punt: `12.5` |
+| `minGift` | vrije gift: laagste bedrag in euro per totebag, met een punt: `7.5` (standaard `1`) |
+| `giftSuggesties` | knoppen met voorgestelde bedragen voor de hele bestelling; `[]` = geen knoppen |
 | `materiaal`, `formaat` | tekst bij de totebag (leeg = "volgt") |
 | `leverOpties` | keuzes in het formulier |
 | `iban`, `begunstigde` | rekening waarop kopers betalen |
@@ -28,7 +29,7 @@ Teksten pas je aan in [`index.html`](index.html).
 
 1. Maak een account bij een formulierdienst (bv. Formspree of Web3Forms) en kopieer het https-adres.
    Web3Forms vraagt ook `formExtraVelden: { access_key: '…' }`.
-2. Vul `prijs`, `iban`, `begunstigde`, `formEndpoint` en `formDienst` in.
+2. Vul `iban`, `begunstigde`, `formEndpoint` en `formDienst` in. Kijk of `minGift` je drukkosten moet dekken.
 3. Zet `verkoopStatus: 'open'`.
 4. Test lokaal, publiceer, en **doe zelf een testbestelling**: komt de mail aan en klopt het bevestigingsscherm?
 

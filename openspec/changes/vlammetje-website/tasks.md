@@ -35,6 +35,11 @@
 - [ ] 6.1 Lighthouse-run (mobiel) op de live URL: performance en toegankelijkheid ≥ 90
 - [x] 6.2 README met hoe config aanpassen en publiceren; verifieer door de stappen te volgen
 
+## 7. Vrije gift
+
+- [x] 7.1 Vaste prijs vervangen door vrije gift (`minGift`, `giftSuggesties`, validatie, bevestiging, privacytekst); verifieer met tests voor te laag, onleesbaar en geldig bedrag
+- [x] 7.2 Oproep "hoe meer, hoe warmer" met warmtemeter; verifieer in de browser op 375 px en desktop, alle drie verkoopstatussen en verminderde beweging
+
 ## Workflow follow-up
 
 - Na registratie op dewarmsteweek.be: `dwwActieUrl` invullen en het officiële logo toevoegen.

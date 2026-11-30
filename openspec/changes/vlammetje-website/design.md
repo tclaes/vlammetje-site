@@ -12,7 +12,7 @@
 **Goals:**
 - Een warme, persoonlijke site die aanvoelt als de tekening zelf: handgemaakt, niet corporate.
 - Animatie die de tekening tot leven brengt met enkel CSS/SVG, zonder hertekenen.
-- Eén configuratiepunt voor verkoopstatus, prijs, IBAN, Payconiq en registratie-URL.
+- Eén configuratiepunt voor verkoopstatus, minimumgift, IBAN, betaal-QR en registratie-URL.
 
 **Non-Goals:**
 - Geen webshop, voorraadbeheer of online betaling.
@@ -54,11 +54,11 @@ Alle drie delen dezelfde animatie, inhoud en bestelflow; enkel de vormgeving ver
 
 ### 5. Bestellingen via formulierdienst
 Formulier post naar een formulierdienst (bv. Formspree of Web3Forms) die mails naar de organisator stuurt. Zonder `formEndpoint` maar met `contactEmail` toont de site een e-mailstap met de boodschap dat de bestelling pas verstuurd is na het verzenden van die mail. Bevestiging en betaalinstructies worden client-side getoond op basis van de config.
-Status `open` werkt enkel met een geldige prijs, geldig IBAN, begunstigde en een ontvangstkanaal; anders blijft de site op `binnenkort`, zodat er nooit een voorbeeldrekening getoond wordt.
+Status `open` werkt enkel met een geldige minimumgift, geldig IBAN, begunstigde en een ontvangstkanaal; anders blijft de site op `binnenkort`, zodat er nooit een voorbeeldrekening getoond wordt.
 _Alternatieven:_ Google Form ingebed (minder mooi, wel gratis export naar Sheets), Netlify Forms (vereist Netlify-hosting).
 
 ### 6. Configuratie in één bestand
-`config.js` met `verkoopStatus`, `prijs`, `materiaal`, `formaat`, `leverOpties`, `iban`, `begunstigde`, `betaalApp`, `betaalQr`, `betaalLink`, `formEndpoint`, `formDienst`, `formExtraVelden`, `contactEmail`, `makers`, `dwwActieUrl`, `dwwLogo`.
+`config.js` met `verkoopStatus`, `minGift`, `giftSuggesties`, `materiaal`, `formaat`, `leverOpties`, `iban`, `begunstigde`, `betaalApp`, `betaalQr`, `betaalLink`, `formEndpoint`, `formDienst`, `formExtraVelden`, `contactEmail`, `makers`, `dwwActieUrl`, `dwwLogo`.
 De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgefaseerd (opvolgers: Bancontact en Wero); ze vervullen de "Payconiq-QR indien beschikbaar" uit de spec.
 
 ### 7. Vormgeving en prestaties in de definitieve site
@@ -68,10 +68,18 @@ De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgef
 - Lettertypes komen van Google Fonts; de privacytekst vermeldt dat. Zelf hosten kan later.
 - Voor de mobiele snelheid laadt de lettertype-stylesheet niet-blokkerend en vraagt de browser de tekening op de getoonde grootte op.
 
+### 8. Vrije gift in plaats van een vaste prijs
+**Keuze (Tom, 30 november 2026):** geen vaste prijs maar een vrije gift, met de oproep "hoe meer, hoe warmer".
+- Eén bedrag voor de hele bestelling. Het minimum is `minGift` × aantal (standaard € 1, zodat een overschrijving mogelijk blijft).
+- Voorgestelde bedragen (`giftSuggesties`, standaard 10, 15 en 25) zijn knoppen die het bedragveld invullen; niets is vooraf geselecteerd.
+- Tekstveld met `inputmode="decimal"` in plaats van `type="number"`, zodat `12,50` altijd werkt. Boven € 10.000 vraagt de site om het bedrag na te kijken.
+- De warmtemeter telt vier niveaus, afgeleid van de voorgestelde bedragen.
+
 ## Risks / Trade-offs
 
 - [SVG-displacementfilter kan zwaar zijn op oudere telefoons] → filter enkel op de vlamtoppen, beperkte resolutie, en uit bij reduced motion of laag vermogen.
 - [Merkgebruik zonder registratie] → neutrale formulering tot `dwwActieUrl` ingevuld is.
+- [Gift lager dan de drukkosten] → `minGift` verhogen.
 - [Spam via formulier] → honeypot-veld + limiet van de formulierdienst.
 - [Handmatige betalingsopvolging] → mededeling met naam maakt matchen eenvoudig; volstaat voor een kleine oplage.
 
@@ -81,7 +89,7 @@ Nieuw project: push naar `main`, GitHub Pages publiceert vanaf `main`. Terugdraa
 
 ## Open Questions
 
-- Prijs per totebag en materiaal/formaat van de tas (beïnvloedt enkel inhoud/config).
+- Materiaal/formaat van de tas, en of `minGift` de drukkosten moet dekken.
 - IBAN/begunstigde, formulierdienst en eventuele betaal-QR.
 - Klopt "100 % van de opbrengst" (omzet of winst na drukkosten)? Nakijken bij de actievoorwaarden.
 - Eigen domeinnaam of `tclaes.github.io/vlammetje-site`.

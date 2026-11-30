@@ -2,11 +2,13 @@
    Pas alleen de waarden aan (zie README.md). Let op: alles in dit bestand is openbaar. */
 window.VLAMMETJE_CONFIG = {
   // Verkoop: 'binnenkort', 'open' of 'gesloten'.
-  // 'open' werkt pas als prijs, iban, begunstigde en (formEndpoint of contactEmail) ingevuld zijn.
+  // 'open' werkt pas als iban, begunstigde en (formEndpoint of contactEmail) ingevuld zijn.
   verkoopStatus: 'binnenkort',
 
   // Totebag
-  prijs: null,          // euro per stuk, met een punt als decimaalteken, bv. 12.5
+  // Vrije gift: de koper kiest zelf het bedrag voor de hele bestelling
+  minGift: 1,                    // laagste gift in euro per totebag, met een punt als decimaalteken
+  giftSuggesties: [10, 15, 25],  // knoppen met voorgestelde bedragen ([] = geen knoppen)
   materiaal: '',        // bv. 'Biologisch katoen'
   formaat: '',          // bv. '38 × 42 cm, lange hengsels'
   leverOpties: ['Ophalen', 'Leveren in de buurt'],

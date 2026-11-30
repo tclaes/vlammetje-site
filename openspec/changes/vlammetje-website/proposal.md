@@ -9,7 +9,7 @@ Voor De Warmste Week 2026 (VRT, thema **"een warme thuis"**, 216 projecten via h
 - Nieuwe statische website (Nederlandstalig, mobiel eerst) met Vlammetje als blikvanger.
 - Een geanimeerde versie van de originele kleurpotloodtekening: Vlammetje ademt, flakkert, knuffelt zichzelf steviger en knippert met het oog, zonder dat de tekening hertekend wordt.
 - Inhoud over de actie en De Warmste Week 2026: het thema "een warme thuis", waar de opbrengst naartoe gaat en een link naar de officiële actiepagina zodra de actie geregistreerd is.
-- Een totebag-sectie met productinfo en een bestelformulier; betalen gebeurt via overschrijving of Payconiq (geen online betaalprovider).
+- Een totebag-sectie met productinfo en een bestelformulier; de koper geeft een vrije gift ("hoe meer, hoe warmer") en betaalt via overschrijving of betaal-QR (geen online betaalprovider).
 - Drie visuele concepten om uit te kiezen vóór de definitieve bouw (zie design.md).
 - Naam en logo van De Warmste Week worden pas getoond nadat de actie geregistreerd is (de naam is een gedeponeerd merk); tot dan neutrale formulering.
 
