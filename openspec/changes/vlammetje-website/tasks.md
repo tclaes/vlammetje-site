@@ -32,13 +32,19 @@
 
 ## 6. Oplevering
 
-- [ ] 6.1 Lighthouse-run (mobiel) op de live URL: performance en toegankelijkheid ≥ 90
+- [x] 6.1 Lighthouse-run (mobiel) op de live URL: performance en toegankelijkheid ≥ 90
 - [x] 6.2 README met hoe config aanpassen en publiceren; verifieer door de stappen te volgen
 
 ## 7. Vrije gift
 
 - [x] 7.1 Vaste prijs vervangen door vrije gift (`minGift`, `giftSuggesties`, validatie, bevestiging, privacytekst); verifieer met tests voor te laag, onleesbaar en geldig bedrag
 - [x] 7.2 Oproep "hoe meer, hoe warmer" met warmtemeter; verifieer in de browser op 375 px en desktop, alle drie verkoopstatussen en verminderde beweging
+
+## 8. Google Sheet
+
+- [x] 8.1 Apps Script met controle, rij, melding en bevestigingsmail; verifieer met tests op een nagebootste Google-omgeving
+- [x] 8.2 Site verzendt naar het script en bevestigt alleen bij uitdrukkelijk succes; verifieer met tests
+- [ ] 8.3 Script in het eigen Google-account zetten en publiceren (`google-sheet/README.md`); verifieer samen met 5.2
 
 ## Workflow follow-up
 

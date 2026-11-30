@@ -47,7 +47,7 @@ De site SHALL een verkoopstatus hebben: "binnenkort", "open" of "gesloten". Het 
 - **THEN** toont de site een bedankboodschap en is bestellen niet meer mogelijk
 
 ### Requirement: Bestelformulier
-In status "open" SHALL de site een formulier aanbieden met naam, e-mail, aantal (1–10), afhaal- of levervoorkeur, het bedrag van de gift en optionele opmerking. Verplichte velden MUST gevalideerd worden voor verzenden.
+In status "open" SHALL de site een formulier aanbieden met naam, e-mail, aantal (1–10), het bedrag van de gift en optionele opmerking. De site SHALL geen leveroptie aanbieden en vermelden dat persoonlijk wordt afgesproken hoe de koper de totebag krijgt. Verplichte velden MUST gevalideerd worden voor verzenden.
 
 #### Scenario: Geldige bestelling
 - **WHEN** een bezoeker het formulier correct invult en verzendt
@@ -57,6 +57,35 @@ In status "open" SHALL de site een formulier aanbieden met naam, e-mail, aantal 
 - **WHEN** een bezoeker verzendt zonder geldig e-mailadres
 - **THEN** wordt niets verzonden en ziet de bezoeker bij het veld een duidelijke foutmelding
 
+### Requirement: Ontvangst in een eigen spreadsheet
+Bestellingen SHALL via een eigen script als rij in een spreadsheet van de organisator komen, met een aanvinkvak "Betaald", en de organisator SHALL een melding per mail krijgen. Het script MUST elke bestelling zelf opnieuw controleren, ingevoerde tekst nooit als formule laten uitvoeren en dezelfde bestelling binnen tien minuten maar één keer opslaan.
+
+#### Scenario: Geldige bestelling komt binnen
+- **WHEN** het script een geldige bestelling ontvangt
+- **THEN** staat er één nieuwe rij met de gegevens en de mededeling, en gaat er een melding naar de organisator
+
+#### Scenario: Ongeldige of dubbele inzending
+- **WHEN** het script een ongeldige bestelling of dezelfde bestelling opnieuw ontvangt
+- **THEN** komt er geen nieuwe rij bij
+
+### Requirement: Bevestiging per mail
+Het script SHALL de koper zo mogelijk een mail sturen met bedrag, rekening, begunstigde en mededeling. Een mislukte of overgeslagen mail MUST de bestelling niet tegenhouden, en het aantal mails per adres en per uur MUST begrensd zijn.
+
+#### Scenario: Mail verstuurd
+- **WHEN** de bevestigingsmail verstuurd is
+- **THEN** meldt het bevestigingsscherm dat de gegevens ook per mail zijn gestuurd
+
+#### Scenario: Dagelijkse maillimiet bereikt
+- **WHEN** er geen mails meer verstuurd kunnen worden
+- **THEN** wordt de bestelling toch opgeslagen en ziet de koper de betaalgegevens op het scherm
+
+### Requirement: Geen valse bevestiging
+De site MUST een bestelling alleen als ontvangen tonen wanneer de ontvanger dat uitdrukkelijk bevestigt.
+
+#### Scenario: Onverwacht antwoord
+- **WHEN** de ontvanger een foutpagina of een antwoord zonder bevestiging terugstuurt
+- **THEN** ziet de bezoeker dat versturen niet lukte en blijven de ingevulde gegevens staan
+
 ### Requirement: Betaalinstructies
 Na een bestelling SHALL de site tonen hoe te betalen: IBAN met begunstigde en een mededeling met naam van de koper, en een Payconiq-QR indien beschikbaar. De site MUST zelf geen betaalgegevens van kopers verwerken.
 
@@ -65,7 +94,7 @@ Na een bestelling SHALL de site tonen hoe te betalen: IBAN met begunstigde en ee
 - **THEN** toont het bevestigingsscherm het te betalen bedrag, het IBAN en de mededeling
 
 ### Requirement: Privacy
-De site MUST vermelden welke gegevens bij een bestelling verzameld worden, waarvoor en hoelang, en MUST geen tracking-cookies plaatsen.
+De site MUST vermelden welke gegevens bij een bestelling verzameld worden, waarvoor en hoelang, en MUST geen tracking-cookies plaatsen. De uitleg SHALL onopvallend en dichtgeklapt helemaal onderaan in de footer staan, met bij het formulier een kleine link ernaartoe.
 
 #### Scenario: Bezoeker leest privacy-info
 - **WHEN** een bezoeker het bestelformulier bekijkt

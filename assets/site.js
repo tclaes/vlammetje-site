@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const L = window.BestelLogica;
-  const C = { leverOpties: ['Ophalen'], formExtraVelden: {}, ...(window.VLAMMETJE_CONFIG || {}) };
+  const C = { formExtraVelden: {}, ...(window.VLAMMETJE_CONFIG || {}) };
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
   const tekst = (v) => String(v ?? '').trim();
@@ -53,6 +53,9 @@
     blok.hidden = false;
   }
 
+  // De link bij het formulier klapt de privacyuitleg onderaan meteen open
+  $('a[href="#privacy"]').addEventListener('click', () => { $('#privacy').open = true; });
+
   // ---------- Bestellen ----------
   const form = $('#bestelformulier');
   const doel = $('[data-bevestiging]');
@@ -61,13 +64,6 @@
   if (status === 'open') startFormulier();
 
   function startFormulier() {
-    const opties = (Array.isArray(C.leverOpties) && C.leverOpties.length ? C.leverOpties : ['Ophalen']).map(tekst);
-    $('[data-leveropties]').replaceChildren(...opties.map((optie, i) => {
-      const invoer = maak('input', { type: 'radio', name: 'levering', id: `f-levering-${i}`, value: optie });
-      invoer.checked = i === 0;
-      return maak('span', { class: 'keuze' }, invoer, maak('label', { for: `f-levering-${i}` }, optie));
-    }));
-
     const knop = $('button[type="submit"]', form);
     const formfout = $('[data-formfout]');
     const gecontroleerd = ['naam', 'email', 'aantal', 'gift'];
@@ -148,8 +144,8 @@
       knop.disabled = true;
       knop.textContent = 'Bezig met versturen…';
       try {
-        await verstuur(bestelling);
-        bevestig(bestelling, 'formulier');
+        const reactie = await verstuur(bestelling);
+        bevestig(bestelling, 'formulier', reactie.mail === true);
       } catch (fout) {
         console.error(fout);
         formfout.append('Versturen lukte niet. Controleer je verbinding en probeer opnieuw.');
@@ -165,10 +161,10 @@
   }
 
   async function verstuur(b) {
-    const data = new FormData();
     const onderwerp = `Bestelling totebag: ${b.naam}`;
-    const velden = { ...C.formExtraVelden, ...b, gift: L.euro(b.gift), _subject: onderwerp, subject: onderwerp };
-    Object.entries(velden).forEach(([k, v]) => data.append(k, v));
+    const velden = { ...C.formExtraVelden, ...b, gift: b.gift.toFixed(2).replace('.', ','), _subject: onderwerp, subject: onderwerp };
+    // Als gewone formuliertekst: dat leest Google Apps Script, en de browser hoeft niet eerst toestemming te vragen
+    const data = new URLSearchParams(velden);
     const stop = new AbortController();
     const klok = setTimeout(() => stop.abort(), 15000);
     try {
@@ -176,13 +172,17 @@
         method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop.signal,
       });
       const json = await antwoord.json().catch(() => null);
-      if (!antwoord.ok || json?.success === false) throw new Error(`Formulierdienst antwoordde ${antwoord.status}`);
+      // Alleen een uitdrukkelijk "gelukt" telt: een foutpagina kan ook status 200 hebben
+      if (!antwoord.ok || !(json?.success === true || json?.ok === true)) {
+        throw new Error(`Bestelling niet bevestigd (status ${antwoord.status})`);
+      }
+      return json;
     } finally {
       clearTimeout(klok);
     }
   }
 
-  function bevestig(b, via) {
+  function bevestig(b, via, gemaild = false) {
     const stuks = `${b.aantal} totebag${b.aantal > 1 ? 's' : ''}`;
     const delen = [];
     if (via === 'mail') {
@@ -202,6 +202,7 @@
     [['Bedrag', L.euro(b.gift)], ['Rekening', L.ibanTonen(C.iban)], ['Begunstigde', tekst(C.begunstigde)], ['Mededeling', b.mededeling]]
       .forEach(([dt, dd]) => lijst.append(maak('dt', {}, dt), maak('dd', {}, dd)));
     delen.push(lijst);
+    if (gemaild) delen.push(maak('p', {}, `We stuurden deze gegevens ook naar ${b.email}. Niets ontvangen? Kijk bij je spam.`));
 
     const app = tekst(C.betaalApp) || 'je bank-app';
     if (tekst(C.betaalQr)) {
@@ -213,6 +214,8 @@
     if (L.httpsGeldig(C.betaalLink)) {
       delen.push(maak('p', {}, maak('a', { href: tekst(C.betaalLink), rel: 'noopener' }, `Betalen met ${app}`)));
     }
+
+    delen.push(maak('p', {}, 'Hoe je je totebag krijgt, spreken we persoonlijk met je af.'));
 
     doel.replaceChildren(...delen);
     form.hidden = true;

@@ -203,13 +203,9 @@ input, textarea {
 }
 textarea { resize: vertical; }
 input[aria-invalid="true"] { border-color: #ff9d80; border-width: 3px; }
-input:focus-visible, textarea:focus-visible, .knop:focus-visible, summary:focus-visible, .bevestiging:focus-visible { outline: 3px solid var(--krijtgeel); outline-offset: 3px; }
+input:focus-visible, textarea:focus-visible, .knop:focus-visible, .bevestiging:focus-visible { outline: 3px solid var(--krijtgeel); outline-offset: 3px; }
 .fout { color: #ffb8a3; font-size: .9rem; line-height: 1.35; }
 .fout::before { content: "✗ "; }
-.keuzes { display: grid; gap: 2px; }
-.keuze { display: flex; align-items: center; gap: 10px; }
-.keuze input { width: 22px; min-height: 0; height: 22px; margin: 0; accent-color: var(--krijtgeel); }
-.keuze label { font-weight: 400; padding: 10px 0; flex: 1; }
 .honing { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .rij { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .totaal { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -231,9 +227,6 @@ input:focus-visible, textarea:focus-visible, .knop:focus-visible, summary:focus-
 .bevestiging dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
 .betaal-qr { background: #fff; padding: 8px; border-radius: 10px; max-width: 100%; height: auto; }
 
-.privacy { margin-top: 20px; font-size: .9rem; position: relative; }
-.privacy summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--creme); padding: 8px 0; }
-.tote-kader .privacy p { margin: .5em 0; }
 .tote-info { position: relative; min-width: 0; }
 
 /* Vrije gift: hoe meer, hoe warmer */
@@ -308,6 +301,11 @@ input:focus-visible, textarea:focus-visible, .knop:focus-visible, summary:focus-
 footer { text-align: center; padding: 30px 0 70px; color: var(--zacht); }
 footer .hand { font-size: 1.7rem; color: var(--inkt); }
 footer .voet-logo { width: 132px; height: auto; display: block; margin: 0 auto 6px; }
+/* Privacyuitleg: helemaal onderaan en bewust klein */
+.privacy { max-width: 60ch; margin: 34px auto 0; font-size: .85rem; line-height: 1.55; }
+.privacy summary { cursor: pointer; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+.privacy summary:focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+.privacy p { margin: .6em 0; }
 
 @media (max-width: 1180px) {
   .krabbel.k2 { display: none; }

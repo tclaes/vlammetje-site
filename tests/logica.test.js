@@ -81,7 +81,7 @@ test('mededeling bevat alleen toegelaten tekens', () => {
 });
 
 test('mailto bevat de bestelling', () => {
-  const b = L.maakBestelling({ naam: 'Sam', email: 'sam@voorbeeld.be', aantal: '3', gift: '42,50', levering: 'Ophalen' });
+  const b = L.maakBestelling({ naam: 'Sam', email: 'sam@voorbeeld.be', aantal: '3', gift: '42,50' });
   const link = decodeURIComponent(L.mailtoLink({ contactEmail: 'actie@voorbeeld.test' }, b));
   assert.match(link, /^mailto:actie@voorbeeld\.test\?/);
   assert.match(link, /Aantal: 3/);

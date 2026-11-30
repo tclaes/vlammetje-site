@@ -12,7 +12,7 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const IBAN = 'BE68 5390 0754 7034'; // voorbeeld-IBAN
 const OPEN = { verkoopStatus: 'open', minGift: 5, iban: IBAN, begunstigde: 'Testactie', formEndpoint: 'https://formulier.test/x' };
 
-async function bekijk(config, scenario = '', { vlaggen = [], antwoord = 200 } = {}) {
+async function bekijk(config, scenario = '', { vlaggen = [], antwoord = 200, inhoud = '{"success":true}' } = {}) {
   const map = fs.mkdtempSync(path.join(os.tmpdir(), 'vlammetje-'));
   try {
     for (const naam of ['assets', 'logo/kit', 'config.js', 'index.html']) {
@@ -24,8 +24,8 @@ async function bekijk(config, scenario = '', { vlaggen = [], antwoord = 200 } = 
     // Netwerk nabootsen en na het laden het scenario uitvoeren
     const proef = `<script>
       window.verzonden = [];
-      window.fetch = async (url, opties) => { window.verzonden.push({ url, velden: Object.fromEntries(opties.body) });
-        return new Response('{}', { status: ${antwoord} }); };
+      window.fetch = async (url, opties) => { window.verzonden.push({ url, soort: opties.body.constructor.name, velden: Object.fromEntries(opties.body) });
+        return new Response(${JSON.stringify(inhoud)}, { status: ${antwoord} }); };
       window.addEventListener('load', () => setTimeout(async () => {
         const $ = (s) => document.querySelector(s);
         const vul = (naam, waarde) => { const v = $('#bestelformulier').elements[naam]; v.value = waarde; v.dispatchEvent(new Event('input', { bubbles: true })); };
@@ -80,6 +80,19 @@ test('standaardinstellingen: binnenkort, geen officieel logo, geen rekeningnumme
   assert.doesNotMatch(r.tekst, /BE\d{2} ?\d{4}/);
   assert.match(r.tekst, /ten voordele van De Warmste Week 2026/);
   assert.equal(r.cookies, '');
+});
+
+test('privacyuitleg staat dichtgeklapt onderaan en opent via de link bij het formulier', async () => {
+  const r = await bekijk(OPEN, `
+    const p = $('#privacy');
+    uit.plaats = p.closest('footer') !== null && p.parentElement.lastElementChild === p;
+    uit.eerst = p.open;
+    $('#bestelformulier a[href="#privacy"]').click(); await wacht();
+    uit.daarna = p.open;
+    uit.dienst = $('[data-formdienst]').textContent;`);
+  assert.equal(r.plaats, true);
+  assert.equal(r.eerst, false);
+  assert.equal(r.daarna, true);
 });
 
 test('gesloten: bedankboodschap, geen formulier', async () => {
@@ -169,8 +182,11 @@ for (const [aantal, invoer, bedrag] of [[1, '12,50', '12,50'], [3, '45', '45,00'
     const v = r.verzonden[0].velden;
     assert.equal(v.naam, 'Zoë Test');
     assert.equal(v.aantal, String(aantal));
-    assert.equal(v.levering, 'Ophalen');
-    assert.match(v.gift, new RegExp(bedrag));
+    assert.equal('levering' in v, false);
+    assert.match(r.bevestiging, /persoonlijk met je af/);
+    assert.equal(r.verzonden[0].soort, 'URLSearchParams');
+    assert.doesNotMatch(r.bevestiging, /ook naar/);
+    assert.equal(v.gift, bedrag);
     assert.match(r.totaal, new RegExp(bedrag));
     assert.match(r.bevestiging, new RegExp(bedrag));
     assert.match(r.bevestiging, /BE68 5390 0754 7034/);
@@ -190,6 +206,25 @@ test('formulierdienst faalt: melding, gegevens blijven staan', async () => {
   assert.equal(r.naam, 'Sam');
   assert.equal(r.knopUit, false);
   assert.equal(r.formVerborgen, false);
+});
+
+for (const [geval, inhoud] of [['foutpagina met status 200', '<html>Fout</html>'], ['weigering', '{"success":false}'], ['leeg antwoord', '{}']]) {
+  test(`${geval}: geen valse bevestiging`, async () => {
+    const r = await bekijk(OPEN, `
+      vul('naam', 'Sam'); vul('email', 'sam@voorbeeld.be'); vul('gift', '15'); verstuur(); await wacht();
+      uit.melding = $('[data-formfout]').textContent;
+      uit.formVerborgen = $('#bestelformulier').hidden;`, { inhoud });
+    assert.match(r.melding, /lukte niet/);
+    assert.equal(r.formVerborgen, false);
+  });
+}
+
+test('bevestigingsmail verstuurd: het scherm zegt waarheen', async () => {
+  const r = await bekijk(OPEN, `
+    vul('naam', 'Sam'); vul('email', 'sam@voorbeeld.be'); vul('gift', '1000'); verstuur(); await wacht();
+    uit.bevestiging = $('[data-bevestiging]').textContent;`, { inhoud: '{"success":true,"mail":true}' });
+  assert.match(r.bevestiging, /ook naar sam@voorbeeld\.be/);
+  assert.equal(r.verzonden[0].velden.gift, '1000,00');
 });
 
 test('honeypot ingevuld: niets verzonden', async () => {

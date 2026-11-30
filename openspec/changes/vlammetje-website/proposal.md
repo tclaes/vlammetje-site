@@ -29,5 +29,5 @@ _(geen: nieuw project)_
 
 - Nieuwe publieke repo `tclaes/vlammetje-site`, gehost via GitHub Pages.
 - Assets: de tekening `vlammetje.png` (2032×4255, transparant) als bron; afgeleide webformaten in `assets/img/`.
-- Externe afhankelijkheid: een formulierdienst om bestellingen te ontvangen (geen eigen backend).
+- Externe afhankelijkheid: een Google Apps Script en Google Sheet van de organisator om bestellingen te ontvangen (geen eigen server).
 - Persoonsgegevens van kopers (naam, e-mail, aantal) worden verwerkt → minimale privacyverklaring nodig.

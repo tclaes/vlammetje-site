@@ -52,13 +52,18 @@ Alle drie delen dezelfde animatie, inhoud en bestelflow; enkel de vormgeving ver
 
 **Keuze (Tom, 29 november 2026): een mix van 1 en 2** (`concepts/mix/`). Donkere haardvuur-hero met een getekend huisje dat meespeelt, daarna licht papier met post-its, een brief met stickers en de totebag weer bij het vuur. Na feedback: maximaal twee lettertypes (Fraunces en Gaegu).
 
-### 5. Bestellingen via formulierdienst
-Formulier post naar een formulierdienst (bv. Formspree of Web3Forms) die mails naar de organisator stuurt. Zonder `formEndpoint` maar met `contactEmail` toont de site een e-mailstap met de boodschap dat de bestelling pas verstuurd is na het verzenden van die mail. Bevestiging en betaalinstructies worden client-side getoond op basis van de config.
-Status `open` werkt enkel met een geldige minimumgift, geldig IBAN, begunstigde en een ontvangstkanaal; anders blijft de site op `binnenkort`, zodat er nooit een voorbeeldrekening getoond wordt.
-_Alternatieven:_ Google Form ingebed (minder mooi, wel gratis export naar Sheets), Netlify Forms (vereist Netlify-hosting).
+### 5. Bestellingen in een eigen Google Sheet
+**Keuze (Tom, 30 november 2026):** een Google Apps Script (`google-sheet/Code.gs`) als web-app, gekoppeld aan een eigen Sheet.
+- De site post `application/x-www-form-urlencoded` (geen CORS-preflight, en Apps Script leest de velden rechtstreeks).
+- Het antwoord geldt alleen als gelukt bij `success: true` (of `ok: true`), want Apps Script toont fouten als HTML-pagina met status 200.
+- Het script controleert alles opnieuw, berekent de mededeling zelf, zet tekst die op een formule lijkt als gewone tekst weg en ontdubbelt tien minuten lang.
+- IBAN, begunstigde en `MIN_GIFT` staan ook in het script, omdat het de bezoeker niet mag vertrouwen.
+- Mails zijn bijzaak: eerst de rij, dan de melding en de bevestiging (max. 3 per adres en 30 per uur; Google laat 100 ontvangers per dag toe bij een gewoon account). De bevestiging bevat geen vrije opmerking en wordt niet gestuurd als de naam op een link lijkt.
+Status `open` werkt enkel met een geldige minimumgift, geldig IBAN, begunstigde en een ontvangstkanaal; anders blijft de site op `binnenkort`, zodat er nooit een voorbeeldrekening getoond wordt. Zonder `formEndpoint` maar met `contactEmail` toont de site een e-mailstap.
+_Alternatieven:_ Jotform (onzeker gedrag bij eigen formulier), Web3Forms of Formspree (alleen mails, geen overzicht van betalingen), ingebed formulier (verliest het ontwerp).
 
 ### 6. Configuratie in één bestand
-`config.js` met `verkoopStatus`, `minGift`, `giftSuggesties`, `materiaal`, `formaat`, `leverOpties`, `iban`, `begunstigde`, `betaalApp`, `betaalQr`, `betaalLink`, `formEndpoint`, `formDienst`, `formExtraVelden`, `contactEmail`, `makers`, `dwwActieUrl`, `dwwLogo`.
+`config.js` met `verkoopStatus`, `minGift`, `giftSuggesties`, `materiaal`, `formaat`, `iban`, `begunstigde`, `betaalApp`, `betaalQr`, `betaalLink`, `formEndpoint`, `formDienst`, `formExtraVelden`, `contactEmail`, `makers`, `dwwActieUrl`, `dwwLogo`.
 De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgefaseerd (opvolgers: Bancontact en Wero); ze vervullen de "Payconiq-QR indien beschikbaar" uit de spec.
 
 ### 7. Vormgeving en prestaties in de definitieve site
@@ -75,12 +80,15 @@ De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgef
 - Tekstveld met `inputmode="decimal"` in plaats van `type="number"`, zodat `12,50` altijd werkt. Boven € 10.000 vraagt de site om het bedrag na te kijken.
 - De warmtemeter telt vier niveaus, afgeleid van de voorgestelde bedragen.
 
+### 9. Geen leveroptie
+**Keuze (Tom, 30 november 2026):** kleinschalige actie, dus geen keuze tussen ophalen en leveren. De site en de bevestigingsmail zeggen dat dit persoonlijk wordt afgesproken.
+
 ## Risks / Trade-offs
 
 - [SVG-displacementfilter kan zwaar zijn op oudere telefoons] → filter enkel op de vlamtoppen, beperkte resolutie, en uit bij reduced motion of laag vermogen.
 - [Merkgebruik zonder registratie] → neutrale formulering tot `dwwActieUrl` ingevuld is.
 - [Gift lager dan de drukkosten] → `minGift` verhogen.
-- [Spam via formulier] → honeypot-veld + limiet van de formulierdienst.
+- [Spam via formulier] → honeypot-veld, controle in het script en begrensde bevestigingsmails.
 - [Handmatige betalingsopvolging] → mededeling met naam maakt matchen eenvoudig; volstaat voor een kleine oplage.
 
 ## Migration Plan
@@ -90,7 +98,7 @@ Nieuw project: push naar `main`, GitHub Pages publiceert vanaf `main`. Terugdraa
 ## Open Questions
 
 - Materiaal/formaat van de tas, en of `minGift` de drukkosten moet dekken.
-- IBAN/begunstigde, formulierdienst en eventuele betaal-QR.
+- IBAN/begunstigde, het adres van de web-app en eventuele betaal-QR.
 - Klopt "100 % van de opbrengst" (omzet of winst na drukkosten)? Nakijken bij de actievoorwaarden.
 - Eigen domeinnaam of `tclaes.github.io/vlammetje-site`.
 - Foto of mockup van de echte totebag zodra die gedrukt is.

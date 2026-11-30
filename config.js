@@ -11,7 +11,6 @@ window.VLAMMETJE_CONFIG = {
   giftSuggesties: [10, 15, 25],  // knoppen met voorgestelde bedragen ([] = geen knoppen)
   materiaal: '',        // bv. 'Biologisch katoen'
   formaat: '',          // bv. '38 × 42 cm, lange hengsels'
-  leverOpties: ['Ophalen', 'Leveren in de buurt'],
 
   // Betalen
   iban: '',             // bv. 'BE.. .... .... ....'
@@ -21,8 +20,8 @@ window.VLAMMETJE_CONFIG = {
   betaalLink: '',       // https-betaallink
 
   // Bestellingen ontvangen
-  formEndpoint: '',     // https-adres van de formulierdienst
-  formDienst: '',       // naam van die dienst (komt in de privacytekst)
+  formEndpoint: '',     // https-adres van je Google-script (eindigt op /exec), zie google-sheet/README.md
+  formDienst: '',       // komt in de privacytekst, bv. 'Google (Apps Script en Sheets)'
   formExtraVelden: {},  // extra velden die de dienst vraagt, bv. { access_key: '...' }
 
   // Over de actie

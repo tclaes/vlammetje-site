@@ -15,10 +15,9 @@ Alles wat verandert, staat in [`config.js`](config.js). **Dat bestand is openbaa
 | `minGift` | vrije gift: laagste bedrag in euro per totebag, met een punt: `7.5` (standaard `1`) |
 | `giftSuggesties` | knoppen met voorgestelde bedragen voor de hele bestelling; `[]` = geen knoppen |
 | `materiaal`, `formaat` | tekst bij de totebag (leeg = "volgt") |
-| `leverOpties` | keuzes in het formulier |
 | `iban`, `begunstigde` | rekening waarop kopers betalen |
 | `betaalApp`, `betaalQr`, `betaalLink` | optioneel: QR-afbeelding of betaallink op het bevestigingsscherm |
-| `formEndpoint`, `formDienst`, `formExtraVelden` | formulierdienst die de bestellingen naar jou mailt |
+| `formEndpoint`, `formDienst`, `formExtraVelden` | adres dat de bestellingen ontvangt ([Google Sheet](google-sheet/README.md)) |
 | `contactEmail` | openbaar contactadres; zonder `formEndpoint` bestellen mensen via e-mail |
 | `makers` | "Een actie van …" onderaan |
 | `dwwActieUrl`, `dwwLogo` | **pas na registratie** bij De Warmste Week |
@@ -27,16 +26,18 @@ Teksten pas je aan in [`index.html`](index.html).
 
 ## De verkoop openzetten
 
-1. Maak een account bij een formulierdienst (bv. Formspree of Web3Forms) en kopieer het https-adres.
-   Web3Forms vraagt ook `formExtraVelden: { access_key: '…' }`.
-2. Vul `iban`, `begunstigde`, `formEndpoint` en `formDienst` in. Kijk of `minGift` je drukkosten moet dekken.
+1. Zet het bestelscript in je eigen Google-account: volg [`google-sheet/README.md`](google-sheet/README.md).
+2. Vul in `config.js` `iban`, `begunstigde`, `formEndpoint` (het `/exec`-adres) en `formDienst` in.
+   Kijk of `minGift` je drukkosten moet dekken, en zet dezelfde waarde in het script.
 3. Zet `verkoopStatus: 'open'`.
-4. Test lokaal, publiceer, en **doe zelf een testbestelling**: komt de mail aan en klopt het bevestigingsscherm?
+4. Test lokaal, publiceer, en **doe zelf een testbestelling**: komt er een rij en een mail, en klopt het bevestigingsscherm?
+
+Een andere formulierdienst kan ook, zolang die `{"success": true}` of `{"ok": true}` terugstuurt (bv. Web3Forms of Formspree).
 
 Ontbreekt er iets of is het IBAN ongeldig, dan blijft de site bewust op "binnenkort".
 De browserconsole zegt wat er ontbreekt.
 
-Sluiten: `verkoopStatus: 'gesloten'`. Wis na de actie de bestelgegevens (mailbox en formulierdienst), zoals de site belooft.
+Sluiten: `verkoopStatus: 'gesloten'`. Wis na de actie de bestelgegevens (Sheet en mailbox), zoals de site belooft.
 
 ## Na registratie bij De Warmste Week
 
@@ -51,7 +52,7 @@ python3 -m http.server 8791
 ```
 
 Open daarna <http://localhost:8791/>. Zie je een oude `config.js`, herlaad dan zonder cache (Cmd+Shift+R).
-Deze testserver kan geen formulieren ontvangen; bestellingen gaan naar je formulierdienst.
+Deze testserver kan geen formulieren ontvangen; bestellingen gaan naar je Google Sheet.
 
 ## Testen
 
@@ -85,6 +86,7 @@ Iets terugdraaien: `git revert HEAD` en opnieuw pushen.
 | Map | Inhoud |
 |---|---|
 | `assets/` | stijl, animatie (`vlammetje.*`), bestelflow (`bestel-logica.js`, `site.js`) en de tekening |
+| `google-sheet/` | script dat bestellingen in je Sheet zet |
 | `logo/kit/` | logo, favicons en drukbestanden, met [gebruiksgids](logo/kit/README.md) |
 | `concepts/` | de eerdere ontwerpvoorstellen (niet geïndexeerd door zoekmachines) |
 | `openspec/changes/vlammetje-website/` | specificatie en takenlijst |

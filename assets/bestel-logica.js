@@ -122,7 +122,6 @@
       naam: tekst(waarden.naam),
       email: tekst(waarden.email),
       aantal: Number(tekst(waarden.aantal)),
-      levering: tekst(waarden.levering),
       opmerking: tekst(waarden.opmerking),
       gift: bedragLezen(waarden.gift),
       mededeling: mededeling(waarden.naam),
@@ -132,7 +131,7 @@
   function mailtoLink(config, b) {
     const onderwerp = `Bestelling totebag: ${b.naam}`;
     const inhoud = [
-      `Naam: ${b.naam}`, `E-mail: ${b.email}`, `Aantal: ${b.aantal}`, `Ophalen of leveren: ${b.levering}`,
+      `Naam: ${b.naam}`, `E-mail: ${b.email}`, `Aantal: ${b.aantal}`,
       `Opmerking: ${b.opmerking || '-'}`, `Gift: ${euro(b.gift)}`, `Mededeling: ${b.mededeling}`,
     ].join('\r\n');
     return `mailto:${tekst(config.contactEmail)}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(inhoud)}`;

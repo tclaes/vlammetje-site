@@ -184,16 +184,10 @@
               <span class="fout" id="f-email-fout" hidden></span>
             </div>
           </div>
-          <div class="rij">
-            <div class="veld">
-              <label for="f-aantal">Aantal (1 tot 10) <span aria-hidden="true">*</span></label>
-              <input id="f-aantal" name="aantal" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required>
-              <span class="fout" id="f-aantal-fout" hidden></span>
-            </div>
-            <fieldset>
-              <legend>Ophalen of leveren</legend>
-              <div class="keuzes" data-leveropties></div>
-            </fieldset>
+          <div class="veld">
+            <label for="f-aantal">Aantal (1 tot 10) <span aria-hidden="true">*</span></label>
+            <input id="f-aantal" name="aantal" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required>
+            <span class="fout" id="f-aantal-fout" hidden></span>
           </div>
           <fieldset class="gift">
             <legend>Jouw gift</legend>
@@ -222,18 +216,11 @@
             <button class="knop" type="submit">Bestellen ♥</button>
           </div>
           <p class="formfout" role="alert" data-formfout></p>
-          <p class="klein">Na het bestellen zie je hoe je betaalt via overschrijving.</p>
+          <p class="klein">Na het bestellen zie je hoe je betaalt via overschrijving. Hoe je je totebag krijgt, spreken we persoonlijk met je af. <a href="#privacy">Over je gegevens</a></p>
         </form>
 
         <div class="bevestiging" data-bevestiging tabindex="-1" hidden></div>
         <noscript><p>Zet JavaScript aan om te kunnen bestellen.</p></noscript>
-
-        <details class="privacy">
-          <summary>Wat gebeurt er met je gegevens?</summary>
-          <p>Bij een bestelling bewaren we je naam, e-mailadres, aantal, je keuze voor ophalen of leveren, het bedrag van je gift en je opmerking. We gebruiken ze alleen om je bestelling te verwerken en je betaling terug te vinden.<span data-formdienst></span></p>
-          <p>Zodra de actie is afgerond, wissen we deze gegevens. Deze site plaatst geen cookies en volgt je niet. De lettertypes worden bij Google Fonts opgehaald; daarbij ontvangt Google je IP-adres.</p>
-          <p data-contact hidden>Je gegevens inzien of laten wissen? Mail <a href="#totebag"></a>.</p>
-        </details>
       </div>
     </div>
   </div>
@@ -247,6 +234,12 @@
     <p>Vlammetje · een vrijwillige actie ten voordele van De Warmste Week 2026</p>
     <p data-makers hidden></p>
     <p data-contact hidden>Contact: <a href="#totebag"></a></p>
+    <details class="privacy" id="privacy">
+      <summary>Wat gebeurt er met je gegevens?</summary>
+      <p>Bij een bestelling bewaren we je naam, e-mailadres, aantal, het bedrag van je gift en je opmerking. We gebruiken ze alleen om je bestelling te verwerken, je de betaalgegevens te mailen en je betaling terug te vinden.<span data-formdienst></span></p>
+      <p>Zodra de actie is afgerond, wissen we deze gegevens. Deze site plaatst geen cookies en volgt je niet. De lettertypes worden bij Google Fonts opgehaald; daarbij ontvangt Google je IP-adres.</p>
+      <p data-contact hidden>Je gegevens inzien of laten wissen? Mail <a href="#totebag"></a>.</p>
+    </details>
   </div>
 </footer>
 </body>
