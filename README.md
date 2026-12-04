@@ -3,7 +3,7 @@
 Website voor de Vlammetje-actie ten voordele van De Warmste Week 2026 (thema: *een warme thuis*).
 Vlammetje is een handgetekend vlammetje dat zichzelf een knuffel geeft; de totebags dragen die tekening.
 
-Gewone HTML, CSS en JavaScript, zonder build-stap. Gehost op GitHub Pages: <https://tclaes.github.io/vlammetje-site/>
+Gewone HTML, CSS en JavaScript, zonder build-stap. Gehost op GitHub Pages: <https://vlammetje.tcla.be>
 
 ## Instellingen aanpassen: `config.js`
 
