@@ -46,6 +46,10 @@
 - [x] 8.2 Site verzendt naar het script en bevestigt alleen bij uitdrukkelijk succes; verifieer met tests
 - [ ] 8.3 Script in het eigen Google-account zetten en publiceren (`google-sheet/README.md`); verifieer samen met 5.2
 
+## 9. Eigen domein
+
+- [x] 9.1 `vlammetje.tcla.be` koppelen: CNAME-record `vlammetje` → `tclaes.github.io.` bij Vimexx en eigen domein in GitHub Pages (`CNAME` in de repo); verifieer dat de site via HTTPS laadt en dat http en `tclaes.github.io/vlammetje-site/` doorverwijzen
+
 ## Workflow follow-up
 
 - Na registratie op dewarmsteweek.be: `dwwActieUrl` invullen en het officiële logo toevoegen.

@@ -22,7 +22,7 @@
 ## Decisions
 
 ### 1. Statische site zonder build-stap
-Gewone HTML + CSS + een klein JS-bestand, gehost op GitHub Pages.
+Gewone HTML + CSS + een klein JS-bestand, gehost op GitHub Pages op het eigen domein `vlammetje.tcla.be`.
 _Alternatieven:_ Astro/Next.js (overkill voor één pagina), Netlify/Vercel (kan later, Pages volstaat en is gratis bij een publieke repo).
 
 ### 2. Animatie: de tekening bewegen in lagen, niet hertekenen
@@ -93,12 +93,11 @@ De QR- en linkvelden heten neutraal omdat het merk Payconiq in 2026 wordt uitgef
 
 ## Migration Plan
 
-Nieuw project: push naar `main`, GitHub Pages publiceert vanaf `main`. Terugdraaien = vorige commit terugzetten.
+Nieuw project: push naar `main`, GitHub Pages publiceert vanaf `main` op `https://vlammetje.tcla.be` (CNAME-record bij Vimexx, `CNAME`-bestand in de repo). Terugdraaien = vorige commit terugzetten.
 
 ## Open Questions
 
 - Materiaal/formaat van de tas, en of `minGift` de drukkosten moet dekken.
 - IBAN/begunstigde, het adres van de web-app en eventuele betaal-QR.
 - Klopt "100 % van de opbrengst" (omzet of winst na drukkosten)? Nakijken bij de actievoorwaarden.
-- Eigen domeinnaam of `tclaes.github.io/vlammetje-site`.
 - Foto of mockup van de echte totebag zodra die gedrukt is.
