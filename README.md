@@ -11,7 +11,6 @@ Alles wat verandert, staat in [`config.js`](config.js). **Dat bestand is openbaa
 
 | Instelling | Wat |
 |---|---|
-| `materiaal`, `formaat` | tekst bij de totebag (leeg = "volgt") |
 | `contactEmail` | openbaar contactadres bij "Zo kom je aan een totebag" en onderaan |
 | `makers` | "Een actie van …" onderaan |
 | `dwwActieUrl`, `dwwLogo` | **pas na registratie** bij De Warmste Week |

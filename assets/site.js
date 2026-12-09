@@ -15,9 +15,6 @@
   }
 
   // ---------- Instellingen ----------
-  if (tekst(C.materiaal)) $('[data-materiaal]').textContent = tekst(C.materiaal);
-  if (tekst(C.formaat)) $('[data-formaat]').textContent = tekst(C.formaat);
-
   if (tekst(C.makers)) {
     const el = $('[data-makers]');
     el.textContent = `Een actie van ${tekst(C.makers)}.`;

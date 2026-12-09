@@ -87,14 +87,6 @@ test('contactadres: pas zichtbaar als het geldig is', async () => {
   assert.deepEqual(fout.zichtbaar, [false, false]);
 });
 
-test('materiaal en formaat: uit config, anders "volgt"', async () => {
-  const leeg = await bekijk(null, `uit.t = [$('[data-materiaal]').textContent, $('[data-formaat]').textContent];`);
-  assert.deepEqual(leeg.t, ['volgt', 'volgt']);
-  const r = await bekijk({ materiaal: 'Katoen', formaat: '38 × 42 cm' },
-    `uit.t = [$('[data-materiaal]').textContent, $('[data-formaat]').textContent];`);
-  assert.deepEqual(r.t, ['Katoen', '38 × 42 cm']);
-});
-
 test('registratie: logo en link pas zichtbaar met actie-URL', async () => {
   const r = await bekijk({ dwwActieUrl: 'https://acties.dewarmsteweek.be/test', dwwLogo: 'logo/kit/web/icon-192.png' }, STAND);
   assert.equal(r.dwwZichtbaar, true);
