@@ -3,7 +3,7 @@
    <button class="vlammetje" data-vlammetje data-src="../assets/img/vlammetje-800.webp"></button> */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const ALT = 'Vlammetje, een geel-oranje vlammetje dat zichzelf een knuffel geeft. Klik voor een warme knuffel.';
+  const ALT = 'Twee geel-oranje vlammetjes die elkaar een knuffel geven. Klik voor een warme knuffel.';
 
   // Eén gedeeld SVG-filter voor het flakkeren van de vlamtoppen
   function filterToevoegen() {

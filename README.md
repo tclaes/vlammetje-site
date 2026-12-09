@@ -1,7 +1,7 @@
 # Vlammetje 🔥
 
 Website voor de Vlammetje-actie ten voordele van De Warmste Week 2026 (thema: *een warme thuis*).
-Vlammetje is een vlammetje dat zichzelf een knuffel geeft, speciaal voor De Warmste Week getekend door Merel; de totebags dragen die tekening.
+De tekening toont twee vlammetjes die elkaar een knuffel geven, speciaal voor De Warmste Week getekend door Merel; de totebags dragen die tekening. Totebags bestel je niet via de site: de pagina legt uit dat mensen er rechtstreeks een vragen.
 
 Gewone HTML, CSS en JavaScript, zonder build-stap. Gehost op GitHub Pages: <https://vlammetje.tcla.be>
 
@@ -11,33 +11,12 @@ Alles wat verandert, staat in [`config.js`](config.js). **Dat bestand is openbaa
 
 | Instelling | Wat |
 |---|---|
-| `verkoopStatus` | `'binnenkort'`, `'open'` of `'gesloten'` |
-| `minGift` | vrije gift: laagste bedrag in euro per totebag, met een punt: `7.5` (standaard `1`) |
-| `giftSuggesties` | knoppen met voorgestelde bedragen voor de hele bestelling; `[]` = geen knoppen |
 | `materiaal`, `formaat` | tekst bij de totebag (leeg = "volgt") |
-| `iban`, `begunstigde` | rekening waarop kopers betalen |
-| `betaalApp`, `betaalQr`, `betaalLink` | optioneel: QR-afbeelding of betaallink op het bevestigingsscherm |
-| `formEndpoint`, `formDienst`, `formExtraVelden` | adres dat de bestellingen ontvangt ([Google Sheet](google-sheet/README.md)) |
-| `contactEmail` | openbaar contactadres; zonder `formEndpoint` bestellen mensen via e-mail |
+| `contactEmail` | openbaar contactadres bij "Zo kom je aan een totebag" en onderaan |
 | `makers` | "Een actie van …" onderaan |
 | `dwwActieUrl`, `dwwLogo` | **pas na registratie** bij De Warmste Week |
 
 Teksten pas je aan in [`index.html`](index.html).
-
-## De verkoop openzetten
-
-1. Zet het bestelscript in je eigen Google-account: volg [`google-sheet/README.md`](google-sheet/README.md).
-2. Vul in `config.js` `iban`, `begunstigde`, `formEndpoint` (het `/exec`-adres) en `formDienst` in.
-   Kijk of `minGift` je drukkosten moet dekken, en zet dezelfde waarde in het script.
-3. Zet `verkoopStatus: 'open'`.
-4. Test lokaal, publiceer, en **doe zelf een testbestelling**: komt er een rij en een mail, en klopt het bevestigingsscherm?
-
-Een andere formulierdienst kan ook, zolang die `{"success": true}` of `{"ok": true}` terugstuurt (bv. Web3Forms of Formspree).
-
-Ontbreekt er iets of is het IBAN ongeldig, dan blijft de site bewust op "binnenkort".
-De browserconsole zegt wat er ontbreekt.
-
-Sluiten: `verkoopStatus: 'gesloten'`. Wis na de actie de bestelgegevens (Sheet en mailbox), zoals de site belooft.
 
 ## Na registratie bij De Warmste Week
 
@@ -52,7 +31,6 @@ python3 -m http.server 8791
 ```
 
 Open daarna <http://localhost:8791/>. Zie je een oude `config.js`, herlaad dan zonder cache (Cmd+Shift+R).
-Deze testserver kan geen formulieren ontvangen; bestellingen gaan naar je Google Sheet.
 
 ## Testen
 
@@ -85,8 +63,7 @@ Iets terugdraaien: `git revert HEAD` en opnieuw pushen.
 
 | Map | Inhoud |
 |---|---|
-| `assets/` | stijl, animatie (`vlammetje.*`), bestelflow (`bestel-logica.js`, `site.js`) en de tekening |
-| `google-sheet/` | script dat bestellingen in je Sheet zet |
+| `assets/` | stijl, animatie (`vlammetje.*`), `site.js` en de tekening |
 | `logo/kit/` | logo, favicons en drukbestanden, met [gebruiksgids](logo/kit/README.md) |
 | `concepts/` | de eerdere ontwerpvoorstellen (niet geïndexeerd door zoekmachines) |
 | `openspec/changes/vlammetje-website/` | specificatie en takenlijst |
