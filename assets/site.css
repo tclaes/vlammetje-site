@@ -201,7 +201,6 @@ h2 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
 .tote-kader .verkoopbericht .hand { font-size: 1.9rem; color: var(--krijtgeel); }
 .betaal-qr { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 14px 0 4px; }
 .betaal-qr img { box-sizing: border-box; width: 176px; height: auto; padding: 8px; border-radius: 10px; background: #fff; }
-.betaalgegevens dd { overflow-wrap: anywhere; }
 .betaal-qr figcaption { flex: 1 1 160px; color: var(--zacht-donker); }
 
 .tote-info { position: relative; min-width: 0; }
