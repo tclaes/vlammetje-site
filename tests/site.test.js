@@ -66,6 +66,7 @@ test('standaardinstellingen: vrije gift, uitleg hoe je aan een totebag komt, gee
   assert.equal(r.formulieren, 0, 'er is geen bestelformulier meer');
   assert.match(r.uitleg, /Online bestellen is niet mogelijk/);
   assert.match(r.uitleg, /Vraag er gerust eentje aan ons/);
+  assert.match(r.uitleg, /BE31 6528 1889 0755/);
   assert.deepEqual(r.contactZichtbaar, [false, false]);
   assert.equal(r.dwwZichtbaar, false);
   assert.equal(r.dwwHtml, '');
