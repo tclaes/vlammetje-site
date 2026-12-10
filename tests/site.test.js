@@ -64,8 +64,9 @@ test('standaardinstellingen: vrije gift, uitleg hoe je aan een totebag komt, gee
   const r = await bekijk(null, STAND);
   assert.equal(r.prijs, 'Vrije gift');
   assert.equal(r.formulieren, 0, 'er is geen bestelformulier meer');
-  assert.match(r.uitleg, /Online bestellen kan niet/);
-  assert.match(r.uitleg, /Vraag er gewoon een aan ons/);
+  assert.match(r.uitleg, /Online bestellen is niet mogelijk/);
+  assert.match(r.uitleg, /Vraag er gerust eentje aan ons/);
+  assert.match(r.uitleg, /BE31 6528 1889 0755/);
   assert.deepEqual(r.contactZichtbaar, [false, false]);
   assert.equal(r.dwwZichtbaar, false);
   assert.equal(r.dwwHtml, '');
