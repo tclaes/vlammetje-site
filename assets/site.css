@@ -199,6 +199,9 @@ h2 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
 .verkoopbericht { margin-top: 20px; padding: 18px 22px; border: 2px dashed rgb(251 239 220 / .5); border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px; }
 .verkoopbericht p { margin: 0 0 .3em; }
 .tote-kader .verkoopbericht .hand { font-size: 1.9rem; color: var(--krijtgeel); }
+.betaal-qr { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 14px 0 4px; }
+.betaal-qr img { box-sizing: border-box; width: 176px; height: auto; padding: 8px; border-radius: 10px; background: #fff; }
+.betaal-qr figcaption { flex: 1 1 160px; color: var(--zacht-donker); }
 
 .tote-info { position: relative; min-width: 0; }
 
